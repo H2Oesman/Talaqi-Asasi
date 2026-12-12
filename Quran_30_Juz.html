@@ -794,6 +794,9 @@
         .seg-card .small { grid-column: 1; font-size: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; opacity: .9; }
         .seg-card .ans-btn { grid-column: 2; grid-row: 1 / span 2; padding: 5px 14px; font-size: .8rem; margin: 0; }
         .seg-card.is-talaqi { border-left: 4px solid #c9a86a; }
+        .seg-card.has-notes:not(.is-talaqi) { border-left: 4px solid #2c7da0; }
+        .notes-tag { font-size: .7rem; background: var(--badge-bg); color: var(--badge-text); border-radius: 999px; padding: 0 8px; vertical-align: middle; }
+        .mushaf-line { margin: 2px 0 8px; }
         .talaqi-tag { font-size: .7rem; background: #fdf3e5; color: #7a4f12; border: 1px solid #c9a86a; border-radius: 999px; padding: 0 8px; vertical-align: middle; }
         .dark-mode .talaqi-tag { background: #4a3a20; color: #f3e3b8; }
         .seg-sub { font-size: .75rem; opacity: .8; font-weight: 400; margin-left: 6px; }
@@ -856,7 +859,7 @@ const INFO = {"1":{"ar":"ٱلۡفَاتِحَةِ","id":"Al-Fatihah","en":"Al-Fa
 const JUZ = [{"j":1,"segs":[[1,1,7],[2,1,141]],"p1":1,"p2":21},{"j":2,"segs":[[2,142,252]],"p1":22,"p2":41},{"j":3,"segs":[[2,253,286],[3,1,92]],"p1":42,"p2":62},{"j":4,"segs":[[3,93,200],[4,1,23]],"p1":62,"p2":81},{"j":5,"segs":[[4,24,147]],"p1":82,"p2":101},{"j":6,"segs":[[4,148,176],[5,1,81]],"p1":102,"p2":121},{"j":7,"segs":[[5,82,120],[6,1,110]],"p1":121,"p2":141},{"j":8,"segs":[[6,111,165],[7,1,87]],"p1":142,"p2":161},{"j":9,"segs":[[7,88,206],[8,1,40]],"p1":162,"p2":181},{"j":10,"segs":[[8,41,75],[9,1,92]],"p1":182,"p2":201},{"j":11,"segs":[[9,93,129],[10,1,109],[11,1,5]],"p1":201,"p2":221},{"j":12,"segs":[[11,6,123],[12,1,52]],"p1":222,"p2":241},{"j":13,"segs":[[12,53,111],[13,1,43],[14,1,52]],"p1":242,"p2":261},{"j":14,"segs":[[15,1,99],[16,1,128]],"p1":262,"p2":281},{"j":15,"segs":[[17,1,111],[18,1,74]],"p1":282,"p2":301},{"j":16,"segs":[[18,75,110],[19,1,98],[20,1,135]],"p1":302,"p2":321},{"j":17,"segs":[[21,1,112],[22,1,78]],"p1":322,"p2":341},{"j":18,"segs":[[23,1,118],[24,1,64],[25,1,20]],"p1":342,"p2":361},{"j":19,"segs":[[25,21,77],[26,1,227],[27,1,55]],"p1":362,"p2":381},{"j":20,"segs":[[27,56,93],[28,1,88],[29,1,45]],"p1":382,"p2":401},{"j":21,"segs":[[29,46,69],[30,1,60],[31,1,34],[32,1,30],[33,1,30]],"p1":402,"p2":421},{"j":22,"segs":[[33,31,73],[34,1,54],[35,1,45],[36,1,27]],"p1":422,"p2":441},{"j":23,"segs":[[36,28,83],[37,1,182],[38,1,88],[39,1,31]],"p1":442,"p2":461},{"j":24,"segs":[[39,32,75],[40,1,85],[41,1,46]],"p1":462,"p2":481},{"j":25,"segs":[[41,47,54],[42,1,53],[43,1,89],[44,1,59],[45,1,37]],"p1":482,"p2":502},{"j":26,"segs":[[46,1,35],[47,1,38],[48,1,29],[49,1,18],[50,1,45],[51,1,30]],"p1":502,"p2":521},{"j":27,"segs":[[51,31,60],[52,1,49],[53,1,62],[54,1,55],[55,1,78],[56,1,96],[57,1,29]],"p1":522,"p2":541},{"j":28,"segs":[[58,1,22],[59,1,24],[60,1,13],[61,1,14],[62,1,11],[63,1,11],[64,1,18],[65,1,12],[66,1,12]],"p1":542,"p2":561},{"j":29,"segs":[[67,1,30],[68,1,52],[69,1,52],[70,1,44],[71,1,28],[72,1,28],[73,1,20],[74,1,56],[75,1,40],[76,1,31],[77,1,50]],"p1":562,"p2":581},{"j":30,"segs":[[78,1,40],[79,1,46],[80,1,42],[81,1,29],[82,1,19],[83,1,36],[84,1,25],[85,1,22],[86,1,17],[87,1,19],[88,1,26],[89,1,30],[90,1,20],[91,1,15],[92,1,21],[93,1,11],[94,1,8],[95,1,8],[96,1,19],[97,1,5],[98,1,8],[99,1,8],[100,1,11],[101,1,11],[102,1,8],[103,1,3],[104,1,9],[105,1,5],[106,1,4],[107,1,7],[108,1,3],[109,1,6],[110,1,3],[111,1,5],[112,1,4],[113,1,5],[114,1,6]],"p1":582,"p2":604}];
 const SEG_PAGE = {"1:1":1,"2:1":2,"2:142":22,"2:253":42,"3:1":50,"3:93":62,"4:1":77,"4:24":82,"4:148":102,"5:1":106,"5:82":121,"6:1":128,"6:111":142,"7:1":151,"7:88":162,"8:1":177,"8:41":182,"9:1":187,"9:93":201,"10:1":208,"11:1":221,"11:6":222,"12:1":235,"12:53":242,"13:1":249,"14:1":255,"15:1":262,"16:1":267,"17:1":282,"18:1":293,"18:75":302,"19:1":305,"20:1":312,"21:1":322,"22:1":332,"23:1":342,"24:1":350,"25:1":359,"25:21":362,"26:1":367,"27:1":377,"27:56":382,"28:1":385,"29:1":396,"29:46":402,"30:1":404,"31:1":411,"32:1":415,"33:1":418,"33:31":422,"34:1":428,"35:1":434,"36:1":440,"36:28":442,"37:1":446,"38:1":453,"39:1":458,"39:32":462,"40:1":467,"41:1":477,"41:47":482,"42:1":483,"43:1":489,"44:1":496,"45:1":499,"46:1":502,"47:1":507,"48:1":511,"49:1":515,"50:1":518,"51:1":520,"51:31":522,"52:1":523,"53:1":526,"54:1":528,"55:1":531,"56:1":534,"57:1":537,"58:1":542,"59:1":545,"60:1":549,"61:1":551,"62:1":553,"63:1":554,"64:1":556,"65:1":558,"66:1":560,"67:1":562,"68:1":564,"69:1":566,"70:1":568,"71:1":570,"72:1":572,"73:1":574,"74:1":575,"75:1":577,"76:1":578,"77:1":580,"78:1":582,"79:1":583,"80:1":585,"81:1":586,"82:1":587,"83:1":587,"84:1":589,"85:1":590,"86:1":591,"87:1":591,"88:1":592,"89:1":593,"90:1":594,"91:1":595,"92:1":595,"93:1":596,"94:1":596,"95:1":597,"96:1":597,"97:1":598,"98:1":598,"99:1":599,"100:1":599,"101:1":600,"102:1":600,"103:1":601,"104:1":601,"105:1":601,"106:1":602,"107:1":602,"108:1":602,"109:1":603,"110:1":603,"111:1":603,"112:1":604,"113:1":604,"114:1":604};
 /* Verses quoted on the similar-verses page: [ayah, page, arabic, translit, indonesian, english] */
-const MUTA_VERSES = {"103:3":[3,601,"إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ","Illa allatheena amanoo wa‘amiloo alssalihati watawasaw bialhaqqi watawasaw bialssabri","kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran","Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience"],"20:9":[9,312,"وَهَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ","Wahal ataka hadeethu moosa","Dan apakah telah sampai kepadamu kisah Musa","And has the story of Moses reached you"],"69:40":[40,568,"إِنَّهُۥ لَقَوۡلُ رَسُولٖ كَرِيمٖ","Innahu laqawlu rasoolin kareemin","Sesungguhnya ia (Alquran) benar-benar wahyu (yang diturunkan kepada) Rasul yang mulia","[That] indeed, the Qur'an is the word of a noble Messenger"],"76:30":[30,580,"وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُۚ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمٗا","Wama tashaoona illa an yashaa Allahu inna Allaha kana ‘aleeman hakeeman","Tetapi kamu tidak mampu (menempuh jalan itu), kecuali apabila dikehendaki Allah. Sungguh, Allah Maha Mengetahui, Mahabijaksana","And you do not will except that Allah wills. Indeed, Allah is ever Knowing and Wise"],"78:21":[21,582,"إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا","Inna jahannama kanat mirsadan","Sungguh, (neraka) Jahanam itu (sebagai) tempat mengintai (bagi penjaga yang mengawasi isi neraka)","Indeed, Hell has been lying in wait"],"79:15":[15,583,"هَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ","Hal ataka hadeethu moosa","Sudahkah sampai kepadamu (Muhammad) kisah Musa","Has there reached you the story of Moses"],"79:33":[33,584,"مَتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ","Mata‘an lakum walian‘amikum","(Semua itu) untuk kesenanganmu dan untuk hewan-hewan ternakmu","As provision for you and your grazing livestock"],"79:34":[34,584,"فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلۡكُبۡرَىٰ","Faitha jaati alttammatu alkubra","Maka apabila malapetaka besar (hari Kiamat) telah datang","But when there comes the greatest Overwhelming Calamity"],"80:32":[32,585,"مَّتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ","Mata‘an lakum walian‘amikum","(Semua itu) untuk kesenanganmu dan untuk hewan-hewan ternakmu","[As] enjoyment for you and your grazing livestock"],"80:33":[33,585,"فَإِذَا جَآءَتِ ٱلصَّآخَّةُ","Faitha jaati alssakhkhatu","Maka apabila datang suara yang memekakkan (tiupan sangkakala yang kedua)","But when there comes the Deafening Blast"],"80:38":[38,585,"وُجُوهٞ يَوۡمَئِذٖ مُّسۡفِرَةٞ","Wujoohun yawmaithin musfiratun","Pada hari itu ada wajah-wajah yang berseri-seri","[Some] faces, that Day, will be bright"],"80:40":[40,585,"وَوُجُوهٞ يَوۡمَئِذٍ عَلَيۡهَا غَبَرَةٞ","Wawujoohun yawmaithin ‘alayha ghabaratun","dan pada hari itu ada (pula) wajah-wajah yang tertutup debu (suram)","And [other] faces, that Day, will have upon them dust"],"81:1":[1,586,"إِذَا ٱلشَّمۡسُ كُوِّرَتۡ","Itha alshshamsu kuwwirat","Apabila matahari digulung","When the sun is wrapped up [in darkness]"],"81:14":[14,586,"عَلِمَتۡ نَفۡسٞ مَّآ أَحۡضَرَتۡ","‘alimat nafsun ma ahdarat","setiap jiwa akan mengetahui apa yang telah dikerjakannya","A soul will [then] know what it has brought [with it]"],"81:19":[19,586,"إِنَّهُۥ لَقَوۡلُ رَسُولٖ كَرِيمٖ","Innahu laqawlu rasoolin kareemin","sesungguhnya (Alquran) itu benar-benar firman (Allah yang dibawa oleh) utusan yang mulia (Jibril)","[That] indeed, the Qur'an is a word [conveyed by] a noble messenger"],"81:29":[29,586,"وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلۡعَٰلَمِينَ","Wama tashaoona illa an yashaa Allahu rabbu al‘alameena","Dan kamu tidak dapat menghendaki (menempuh jalan itu) kecuali apabila dikehendaki Allah, Tuhan seluruh alam","And you do not will except that Allah wills - Lord of the worlds"],"82:1":[1,587,"إِذَا ٱلسَّمَآءُ ٱنفَطَرَتۡ","Itha alssamao infatarat","Apabila langit terbelah","When the sky breaks apart"],"82:13":[13,587,"إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٖ","Inna alabrara lafee na‘eemin","Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan","Indeed, the righteous will be in pleasure"],"82:14":[14,587,"وَإِنَّ ٱلۡفُجَّارَ لَفِي جَحِيمٖ","Wainna alfujjara lafee jaheemin","dan sesungguhnya orang-orang yang durhaka benar-benar berada dalam neraka","And indeed, the wicked will be in Hellfire"],"82:5":[5,587,"عَلِمَتۡ نَفۡسٞ مَّا قَدَّمَتۡ وَأَخَّرَتۡ","‘alimat nafsun ma qaddamat waakhkharat","(maka) setiap jiwa akan mengetahui apa yang telah dikerjakan dan yang dilalaikan(nya)","A soul will [then] know what it has put forth and kept back"],"82:6":[6,587,"يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلۡكَرِيمِ","Ya ayyuha alinsanu ma gharraka birabbika alkareemi","Wahai manusia! Apakah yang telah memperdayakan kamu (berbuat durhaka) terhadap Tuhanmu Yang Maha Pengasih","O mankind, what has deceived you concerning your Lord, the Generous"],"83:18":[18,588,"كَلَّآ إِنَّ كِتَٰبَ ٱلۡأَبۡرَارِ لَفِي عِلِّيِّينَ","Kalla inna kitaba alabrari lafee ‘illiyyeena","Sekali-kali tidak! Sesungguhnya catatan orang-orang yang berbakti benar-benar tersimpan dalam 'Illiyyīn","No! Indeed, the record of the righteous is in 'illiyyun"],"83:22":[22,588,"إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٍ","Inna alabrara lafee na‘eemin","Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan","Indeed, the righteous will be in pleasure"],"83:23":[23,588,"عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ","‘ala alaraiki yanthuroona","mereka (duduk) di atas dipan-dipan melepas pandangan","On adorned couches, observing"],"83:35":[35,589,"عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ","‘ala alaraiki yanthuroona","mereka (duduk) di atas dipan-dipan melepas pandangan","On adorned couches, observing"],"83:7":[7,588,"كَلَّآ إِنَّ كِتَٰبَ ٱلۡفُجَّارِ لَفِي سِجِّينٖ","Kalla inna kitaba alfujjari lafee sijjeenin","Sekali-kali jangan begitu! Sesungguhnya catatan orang yang durhaka benar-benar tersimpan dalam Sijjīn","No! Indeed, the record of the wicked is in sijjeen"],"84:1":[1,589,"إِذَا ٱلسَّمَآءُ ٱنشَقَّتۡ","Itha alssamao inshaqqat","Apabila langit terbelah","When the sky has split [open]"],"84:2":[2,589,"وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ","Waathinat lirabbiha wahuqqat","dan patuh kepada Tuhannya, dan sudah semestinya patuh","And has responded to its Lord and was obligated [to do so]"],"84:25":[25,589,"إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ لَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونِۭ","Illa allatheena amanoo wa‘amiloo alssalihati lahum ajrun ghayru mamnoonin","kecuali orang-orang yang beriman dan mengerjakan kebajikan, mereka akan mendapat pahala yang tidak putus-putusnya","Except for those who believe and do righteous deeds. For them is a reward uninterrupted"],"84:5":[5,589,"وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ","Waathinat lirabbiha wahuqqat","dan patuh kepada Tuhannya, dan sudah semestinya patuh","And has responded to its Lord and was obligated [to do so]"],"84:6":[6,589,"يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدۡحٗا فَمُلَٰقِيهِ","Ya ayyuha alinsanu innaka kadihun ila rabbika kadhan famulaqeehi","Wahai manusia! Sesungguhnya kamu telah bekerja keras menuju Tuhanmu, maka kamu akan menemui-Nya","O mankind, indeed you are laboring toward your Lord with [great] exertion and will meet it"],"87:14":[14,591,"قَدۡ أَفۡلَحَ مَن تَزَكَّىٰ","Qad aflaha man tazakka","Sungguh beruntung orang yang menyucikan diri (dengan beriman)","He has certainly succeeded who purifies himself"],"87:17":[17,592,"وَٱلۡأٓخِرَةُ خَيۡرٞ وَأَبۡقَىٰٓ","Waalakhiratu khayrun waabqa","padahal kehidupan akhirat itu lebih baik dan lebih kekal","While the Hereafter is better and more enduring"],"87:8":[8,591,"وَنُيَسِّرُكَ لِلۡيُسۡرَىٰ","Wanuyassiruka lilyusra","Dan Kami akan memudahkan bagimu ke jalan kemudahan (mencapai kebahagian dunia dan akhirat)","And We will ease you toward ease"],"88:2":[2,592,"وُجُوهٞ يَوۡمَئِذٍ خَٰشِعَةٌ","Wujoohun yawmaithin khashi‘atun","Pada hari itu banyak wajah yang tertunduk hina","[Some] faces, that Day, will be humbled"],"88:8":[8,592,"وُجُوهٞ يَوۡمَئِذٖ نَّاعِمَةٞ","Wujoohun yawmaithin na‘imatun","Pada hari itu banyak (pula) wajah yang berseri-seri","[Other] faces, that Day, will show pleasure"],"89:14":[14,593,"إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ","Inna rabbaka labialmirsadi","sungguh, Tuhanmu benar-benar mengawasi","Indeed, your Lord is in observation"],"90:17":[17,594,"ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُواْ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ وَتَوَاصَوۡاْ بِٱلۡمَرۡحَمَةِ","Thumma kana mina allatheena amanoo watawasaw bialssabri watawasaw bialmarhamati","Kemudian dia termasuk orang-orang yang beriman, dan saling berpesan untuk bersabar dan saling berpesan untuk berkasih sayang","And then being among those who believed and advised one another to patience and advised one another to compassion"],"90:4":[4,594,"لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِي كَبَدٍ","Laqad khalaqna alinsana fee kabadin","Sungguh, Kami telah menciptakan manusia berada dalam susah payah","We have certainly created man into hardship"],"91:3":[3,595,"وَٱلنَّهَارِ إِذَا جَلَّىٰهَا","Waalnnahari itha jallaha","demi siang apabila menampakkannya","And [by] the day when it displays it"],"91:4":[4,595,"وَٱلَّيۡلِ إِذَا يَغۡشَىٰهَا","Waallayli itha yaghshaha","demi malam apabila menutupinya (gelap gulita)","And [by] the night when it covers it"],"91:9":[9,595,"قَدۡ أَفۡلَحَ مَن زَكَّىٰهَا","Qad aflaha man zakkaha","sungguh beruntung orang yang menyucikannya (jiwa itu)","He has succeeded who purifies it"],"92:1":[1,595,"وَٱلَّيۡلِ إِذَا يَغۡشَىٰ","Waallayli itha yaghsha","Demi malam apabila menutupi (cahaya siang)","By the night when it covers"],"92:10":[10,595,"فَسَنُيَسِّرُهُۥ لِلۡعُسۡرَىٰ","Fasanuyassiruhu lil‘usra","maka akan Kami mudahkan baginya jalan menuju kesukaran (kesengsaraan)","We will ease him toward difficulty"],"92:2":[2,595,"وَٱلنَّهَارِ إِذَا تَجَلَّىٰ","Waalnnahari itha tajalla","demi siang bila terang benderang","And [by] the day when it appears"],"92:7":[7,595,"فَسَنُيَسِّرُهُۥ لِلۡيُسۡرَىٰ","Fasanuyassiruhu lilyusra","maka akan Kami mudahkan baginya jalan menuju kemudahan (kebahagiaan)","We will ease him toward ease"],"93:2":[2,596,"وَٱلَّيۡلِ إِذَا سَجَىٰ","Waallayli itha saja","dan demi malam apabila telah sunyi","And [by] the night when it covers with darkness"],"93:4":[4,596,"وَلَلۡأٓخِرَةُ خَيۡرٞ لَّكَ مِنَ ٱلۡأُولَىٰ","Walalakhiratu khayrun laka mina aloola","dan sungguh, yang kemudian itu lebih baik bagimu daripada yang permulaan","And the Hereafter is better for you than the first [life]"],"95:4":[4,597,"لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِيٓ أَحۡسَنِ تَقۡوِيمٖ","Laqad khalaqna alinsana fee ahsani taqweemin","Sungguh, Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya","We have certainly created man in the best of stature"],"95:6":[6,597,"إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ فَلَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونٖ","Illa allatheena amanoo wa‘amiloo alssalihati falahum ajrun ghayru mamnoonin","kecuali orang-orang yang beriman dan mengerjakan kebajikan; maka mereka akan mendapat pahala yang tidak ada putus-putusnya","Except for those who believe and do righteous deeds, for they will have a reward uninterrupted"]};
+const MUTA_VERSES = {"101:10":[10,600,"وَمَآ أَدۡرَىٰكَ مَا هِيَهۡ","Wama adraka ma hiyah","Dan tahukah kamu apakah neraka Hāwiyah itu","And what can make you know what that is"],"101:3":[3,600,"وَمَآ أَدۡرَىٰكَ مَا ٱلۡقَارِعَةُ","Wama adraka ma alqari‘atu","Dan tahukah kamu apakah hari Kiamat itu","And what can make you know what is the Striking Calamity"],"101:6":[6,600,"فَأَمَّا مَن ثَقُلَتۡ مَوَٰزِينُهُۥ","Faamma man thaqulat mawazeenuhu","Maka adapun orang yang berat timbangan (kebaikan)nya","Then as for one whose scales are heavy [with good deeds]"],"101:8":[8,600,"وَأَمَّا مَنۡ خَفَّتۡ مَوَٰزِينُهُۥ","Waamma man khaffat mawazeenuhu","Dan adapun orang yang ringan timbangan (kebaikan)nya","But as for one whose scales are light"],"102:3":[3,600,"كَلَّا سَوۡفَ تَعۡلَمُونَ","Kalla sawfa ta‘lamoona","Sekali-kali tidak! Kelak kamu akan mengetahui (akibat perbuatanmu itu)","No! You are going to know"],"102:4":[4,600,"ثُمَّ كَلَّا سَوۡفَ تَعۡلَمُونَ","Thumma kalla sawfa ta‘lamoona","kemudian sekali-kali tidak! Kelak kamu akan mengetahui","Then no! You are going to know"],"103:3":[3,601,"إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ","Illa allatheena amanoo wa‘amiloo alssalihati watawasaw bialhaqqi watawasaw bialssabri","kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran","Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience"],"104:5":[5,601,"وَمَآ أَدۡرَىٰكَ مَا ٱلۡحُطَمَةُ","Wama adraka ma alhutamatu","Dan tahukah kamu apakah (neraka) Ḥuṭamah itu","And what can make you know what is the Crusher"],"105:1":[1,601,"أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","Alam tara kayfa fa‘ala rabbuka biashabi alfeeli","Tidakkah engkau (Muhammad) perhatikan bagaimana Tuhanmu telah bertindak terhadap pasukan bergajah","Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant"],"107:1":[1,602,"أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ","Araayta allathee yukaththibu bialddeeni","Tahukah kamu (orang) yang mendustakan agama","Have you seen the one who denies the Recompense"],"109:3":[3,603,"وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","Wala antum ‘abidoona ma a‘budu","dan kamu bukan penyembah apa yang aku sembah","Nor are you worshippers of what I worship"],"109:5":[5,603,"وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","Wala antum ‘abidoona ma a‘budu","dan kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah","Nor will you be worshippers of what I worship"],"113:1":[1,604,"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","Qul a‘oothu birabbi alfalaqi","Katakanlah, \"Aku berlindung kepada Tuhan yang menguasai subuh (fajar)","Say, \"I seek refuge in the Lord of daybreak"],"114:1":[1,604,"قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Qul a‘oothu birabbi alnnasi","Katakanlah, \"Aku berlindung kepada Tuhannya manusia","Say, \"I seek refuge in the Lord of mankind"],"20:9":[9,312,"وَهَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ","Wahal ataka hadeethu moosa","Dan apakah telah sampai kepadamu kisah Musa","And has the story of Moses reached you"],"69:40":[40,568,"إِنَّهُۥ لَقَوۡلُ رَسُولٖ كَرِيمٖ","Innahu laqawlu rasoolin kareemin","Sesungguhnya ia (Alquran) benar-benar wahyu (yang diturunkan kepada) Rasul yang mulia","[That] indeed, the Qur'an is the word of a noble Messenger"],"76:30":[30,580,"وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُۚ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمٗا","Wama tashaoona illa an yashaa Allahu inna Allaha kana ‘aleeman hakeeman","Tetapi kamu tidak mampu (menempuh jalan itu), kecuali apabila dikehendaki Allah. Sungguh, Allah Maha Mengetahui, Mahabijaksana","And you do not will except that Allah wills. Indeed, Allah is ever Knowing and Wise"],"78:21":[21,582,"إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادٗا","Inna jahannama kanat mirsadan","Sungguh, (neraka) Jahanam itu (sebagai) tempat mengintai (bagi penjaga yang mengawasi isi neraka)","Indeed, Hell has been lying in wait"],"78:4":[4,582,"كَلَّا سَيَعۡلَمُونَ","Kalla saya‘lamoona","(Tidak! Kelak mereka akan mengetahui","No! They are going to know"],"78:5":[5,582,"ثُمَّ كَلَّا سَيَعۡلَمُونَ","Thumma kalla saya‘lamoona","sekali lagi tidak! Kelak mereka akan mengetahui","Then, no! They are going to know"],"79:15":[15,583,"هَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ","Hal ataka hadeethu moosa","Sudahkah sampai kepadamu (Muhammad) kisah Musa","Has there reached you the story of Moses"],"79:33":[33,584,"مَتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ","Mata‘an lakum walian‘amikum","(Semua itu) untuk kesenanganmu dan untuk hewan-hewan ternakmu","As provision for you and your grazing livestock"],"79:34":[34,584,"فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلۡكُبۡرَىٰ","Faitha jaati alttammatu alkubra","Maka apabila malapetaka besar (hari Kiamat) telah datang","But when there comes the greatest Overwhelming Calamity"],"80:32":[32,585,"مَّتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ","Mata‘an lakum walian‘amikum","(Semua itu) untuk kesenanganmu dan untuk hewan-hewan ternakmu","[As] enjoyment for you and your grazing livestock"],"80:33":[33,585,"فَإِذَا جَآءَتِ ٱلصَّآخَّةُ","Faitha jaati alssakhkhatu","Maka apabila datang suara yang memekakkan (tiupan sangkakala yang kedua)","But when there comes the Deafening Blast"],"80:38":[38,585,"وُجُوهٞ يَوۡمَئِذٖ مُّسۡفِرَةٞ","Wujoohun yawmaithin musfiratun","Pada hari itu ada wajah-wajah yang berseri-seri","[Some] faces, that Day, will be bright"],"80:40":[40,585,"وَوُجُوهٞ يَوۡمَئِذٍ عَلَيۡهَا غَبَرَةٞ","Wawujoohun yawmaithin ‘alayha ghabaratun","dan pada hari itu ada (pula) wajah-wajah yang tertutup debu (suram)","And [other] faces, that Day, will have upon them dust"],"81:1":[1,586,"إِذَا ٱلشَّمۡسُ كُوِّرَتۡ","Itha alshshamsu kuwwirat","Apabila matahari digulung","When the sun is wrapped up [in darkness]"],"81:14":[14,586,"عَلِمَتۡ نَفۡسٞ مَّآ أَحۡضَرَتۡ","‘alimat nafsun ma ahdarat","setiap jiwa akan mengetahui apa yang telah dikerjakannya","A soul will [then] know what it has brought [with it]"],"81:19":[19,586,"إِنَّهُۥ لَقَوۡلُ رَسُولٖ كَرِيمٖ","Innahu laqawlu rasoolin kareemin","sesungguhnya (Alquran) itu benar-benar firman (Allah yang dibawa oleh) utusan yang mulia (Jibril)","[That] indeed, the Qur'an is a word [conveyed by] a noble messenger"],"81:29":[29,586,"وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلۡعَٰلَمِينَ","Wama tashaoona illa an yashaa Allahu rabbu al‘alameena","Dan kamu tidak dapat menghendaki (menempuh jalan itu) kecuali apabila dikehendaki Allah, Tuhan seluruh alam","And you do not will except that Allah wills - Lord of the worlds"],"82:1":[1,587,"إِذَا ٱلسَّمَآءُ ٱنفَطَرَتۡ","Itha alssamao infatarat","Apabila langit terbelah","When the sky breaks apart"],"82:13":[13,587,"إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٖ","Inna alabrara lafee na‘eemin","Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan","Indeed, the righteous will be in pleasure"],"82:14":[14,587,"وَإِنَّ ٱلۡفُجَّارَ لَفِي جَحِيمٖ","Wainna alfujjara lafee jaheemin","dan sesungguhnya orang-orang yang durhaka benar-benar berada dalam neraka","And indeed, the wicked will be in Hellfire"],"82:5":[5,587,"عَلِمَتۡ نَفۡسٞ مَّا قَدَّمَتۡ وَأَخَّرَتۡ","‘alimat nafsun ma qaddamat waakhkharat","(maka) setiap jiwa akan mengetahui apa yang telah dikerjakan dan yang dilalaikan(nya)","A soul will [then] know what it has put forth and kept back"],"82:6":[6,587,"يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلۡكَرِيمِ","Ya ayyuha alinsanu ma gharraka birabbika alkareemi","Wahai manusia! Apakah yang telah memperdayakan kamu (berbuat durhaka) terhadap Tuhanmu Yang Maha Pengasih","O mankind, what has deceived you concerning your Lord, the Generous"],"83:18":[18,588,"كَلَّآ إِنَّ كِتَٰبَ ٱلۡأَبۡرَارِ لَفِي عِلِّيِّينَ","Kalla inna kitaba alabrari lafee ‘illiyyeena","Sekali-kali tidak! Sesungguhnya catatan orang-orang yang berbakti benar-benar tersimpan dalam 'Illiyyīn","No! Indeed, the record of the righteous is in 'illiyyun"],"83:22":[22,588,"إِنَّ ٱلۡأَبۡرَارَ لَفِي نَعِيمٍ","Inna alabrara lafee na‘eemin","Sesungguhnya orang-orang yang berbakti benar-benar berada dalam (surga yang penuh) kenikmatan","Indeed, the righteous will be in pleasure"],"83:23":[23,588,"عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ","‘ala alaraiki yanthuroona","mereka (duduk) di atas dipan-dipan melepas pandangan","On adorned couches, observing"],"83:35":[35,589,"عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ","‘ala alaraiki yanthuroona","mereka (duduk) di atas dipan-dipan melepas pandangan","On adorned couches, observing"],"83:7":[7,588,"كَلَّآ إِنَّ كِتَٰبَ ٱلۡفُجَّارِ لَفِي سِجِّينٖ","Kalla inna kitaba alfujjari lafee sijjeenin","Sekali-kali jangan begitu! Sesungguhnya catatan orang yang durhaka benar-benar tersimpan dalam Sijjīn","No! Indeed, the record of the wicked is in sijjeen"],"84:1":[1,589,"إِذَا ٱلسَّمَآءُ ٱنشَقَّتۡ","Itha alssamao inshaqqat","Apabila langit terbelah","When the sky has split [open]"],"84:2":[2,589,"وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ","Waathinat lirabbiha wahuqqat","dan patuh kepada Tuhannya, dan sudah semestinya patuh","And has responded to its Lord and was obligated [to do so]"],"84:25":[25,589,"إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ لَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونِۭ","Illa allatheena amanoo wa‘amiloo alssalihati lahum ajrun ghayru mamnoonin","kecuali orang-orang yang beriman dan mengerjakan kebajikan, mereka akan mendapat pahala yang tidak putus-putusnya","Except for those who believe and do righteous deeds. For them is a reward uninterrupted"],"84:5":[5,589,"وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ","Waathinat lirabbiha wahuqqat","dan patuh kepada Tuhannya, dan sudah semestinya patuh","And has responded to its Lord and was obligated [to do so]"],"84:6":[6,589,"يَـٰٓأَيُّهَا ٱلۡإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدۡحٗا فَمُلَٰقِيهِ","Ya ayyuha alinsanu innaka kadihun ila rabbika kadhan famulaqeehi","Wahai manusia! Sesungguhnya kamu telah bekerja keras menuju Tuhanmu, maka kamu akan menemui-Nya","O mankind, indeed you are laboring toward your Lord with [great] exertion and will meet it"],"87:14":[14,591,"قَدۡ أَفۡلَحَ مَن تَزَكَّىٰ","Qad aflaha man tazakka","Sungguh beruntung orang yang menyucikan diri (dengan beriman)","He has certainly succeeded who purifies himself"],"87:17":[17,592,"وَٱلۡأٓخِرَةُ خَيۡرٞ وَأَبۡقَىٰٓ","Waalakhiratu khayrun waabqa","padahal kehidupan akhirat itu lebih baik dan lebih kekal","While the Hereafter is better and more enduring"],"87:8":[8,591,"وَنُيَسِّرُكَ لِلۡيُسۡرَىٰ","Wanuyassiruka lilyusra","Dan Kami akan memudahkan bagimu ke jalan kemudahan (mencapai kebahagian dunia dan akhirat)","And We will ease you toward ease"],"88:2":[2,592,"وُجُوهٞ يَوۡمَئِذٍ خَٰشِعَةٌ","Wujoohun yawmaithin khashi‘atun","Pada hari itu banyak wajah yang tertunduk hina","[Some] faces, that Day, will be humbled"],"88:8":[8,592,"وُجُوهٞ يَوۡمَئِذٖ نَّاعِمَةٞ","Wujoohun yawmaithin na‘imatun","Pada hari itu banyak (pula) wajah yang berseri-seri","[Other] faces, that Day, will show pleasure"],"89:14":[14,593,"إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ","Inna rabbaka labialmirsadi","sungguh, Tuhanmu benar-benar mengawasi","Indeed, your Lord is in observation"],"89:6":[6,593,"أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِعَادٍ","Alam tara kayfa fa‘ala rabbuka bi‘adin","Tidakkah engkau (Muhammad) memperhatikan bagaimana Tuhanmu berbuat terhadap (kaum) 'Ād","Have you not considered how your Lord dealt with 'Aad"],"90:17":[17,594,"ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُواْ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ وَتَوَاصَوۡاْ بِٱلۡمَرۡحَمَةِ","Thumma kana mina allatheena amanoo watawasaw bialssabri watawasaw bialmarhamati","Kemudian dia termasuk orang-orang yang beriman, dan saling berpesan untuk bersabar dan saling berpesan untuk berkasih sayang","And then being among those who believed and advised one another to patience and advised one another to compassion"],"90:4":[4,594,"لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِي كَبَدٍ","Laqad khalaqna alinsana fee kabadin","Sungguh, Kami telah menciptakan manusia berada dalam susah payah","We have certainly created man into hardship"],"91:3":[3,595,"وَٱلنَّهَارِ إِذَا جَلَّىٰهَا","Waalnnahari itha jallaha","demi siang apabila menampakkannya","And [by] the day when it displays it"],"91:4":[4,595,"وَٱلَّيۡلِ إِذَا يَغۡشَىٰهَا","Waallayli itha yaghshaha","demi malam apabila menutupinya (gelap gulita)","And [by] the night when it covers it"],"91:9":[9,595,"قَدۡ أَفۡلَحَ مَن زَكَّىٰهَا","Qad aflaha man zakkaha","sungguh beruntung orang yang menyucikannya (jiwa itu)","He has succeeded who purifies it"],"92:1":[1,595,"وَٱلَّيۡلِ إِذَا يَغۡشَىٰ","Waallayli itha yaghsha","Demi malam apabila menutupi (cahaya siang)","By the night when it covers"],"92:10":[10,595,"فَسَنُيَسِّرُهُۥ لِلۡعُسۡرَىٰ","Fasanuyassiruhu lil‘usra","maka akan Kami mudahkan baginya jalan menuju kesukaran (kesengsaraan)","We will ease him toward difficulty"],"92:2":[2,595,"وَٱلنَّهَارِ إِذَا تَجَلَّىٰ","Waalnnahari itha tajalla","demi siang bila terang benderang","And [by] the day when it appears"],"92:7":[7,595,"فَسَنُيَسِّرُهُۥ لِلۡيُسۡرَىٰ","Fasanuyassiruhu lilyusra","maka akan Kami mudahkan baginya jalan menuju kemudahan (kebahagiaan)","We will ease him toward ease"],"93:2":[2,596,"وَٱلَّيۡلِ إِذَا سَجَىٰ","Waallayli itha saja","dan demi malam apabila telah sunyi","And [by] the night when it covers with darkness"],"93:4":[4,596,"وَلَلۡأٓخِرَةُ خَيۡرٞ لَّكَ مِنَ ٱلۡأُولَىٰ","Walalakhiratu khayrun laka mina aloola","dan sungguh, yang kemudian itu lebih baik bagimu daripada yang permulaan","And the Hereafter is better for you than the first [life]"],"95:4":[4,597,"لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِيٓ أَحۡسَنِ تَقۡوِيمٖ","Laqad khalaqna alinsana fee ahsani taqweemin","Sungguh, Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya","We have certainly created man in the best of stature"],"95:6":[6,597,"إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ فَلَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونٖ","Illa allatheena amanoo wa‘amiloo alssalihati falahum ajrun ghayru mamnoonin","kecuali orang-orang yang beriman dan mengerjakan kebajikan; maka mereka akan mendapat pahala yang tidak ada putus-putusnya","Except for those who believe and do righteous deeds, for they will have a reward uninterrupted"],"96:9":[9,597,"أَرَءَيۡتَ ٱلَّذِي يَنۡهَىٰ","Araayta allathee yanha","Bagaimana pendapatmu tentang orang yang melarang","Have you seen the one who forbids"],"97:2":[2,598,"وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ","Wama adraka ma laylatu alqadri","Dan tahukah kamu apakah malam kemuliaan itu","And what can make you know what is the Night of Decree"],"98:6":[6,598,"إِنَّ ٱلَّذِينَ كَفَرُواْ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ وَٱلۡمُشۡرِكِينَ فِي نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآۚ أُوْلَـٰٓئِكَ هُمۡ شَرُّ ٱلۡبَرِيَّةِ","Inna allatheena kafaroo min ahli alkitabi waalmushrikeena fee nari jahannama khalideena feeha olaika hum sharru albariyyati","Sungguh, orang-orang yang kafir dari golongan Ahli Kitab dan orang-orang musyrik (akan masuk) ke neraka Jahanam; mereka kekal di dalamnya selama-lamanya. Mereka itu adalah sejahat-jahat makhluk","Indeed, they who disbelieved among the People of the Scripture and the polytheists will be in the fire of Hell, abiding eternally therein. Those are the worst of creatures"],"98:7":[7,598,"إِنَّ ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ أُوْلَـٰٓئِكَ هُمۡ خَيۡرُ ٱلۡبَرِيَّةِ","Inna allatheena amanoo wa‘amiloo alssalihati olaika hum khayru albariyyati","Sungguh, orang-orang yang beriman dan mengerjakan kebajikan, mereka itulah sebaik-baik makhluk","Indeed, they who have believed and done righteous deeds - those are the best of creatures"],"99:7":[7,599,"فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرٗا يَرَهُۥ","Faman ya‘mal mithqala tharratin khayran yarahu","Maka barangsiapa mengerjakan kebaikan seberat zarah, niscaya dia akan melihat (balasan)nya","So whoever does an atom's weight of good will see it"],"99:8":[8,599,"وَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٖ شَرّٗا يَرَهُۥ","Waman ya‘mal mithqala tharratin sharran yarahu","Dan barangsiapa mengerjakan kejahatan seberat zarah, niscaya dia akan melihat (balasan)nya","And whoever does an atom's weight of evil will see it"]};
 /* ---------- Interface text ---------- */
 const PROG_EN = { t: ["Talaqi", "Recording watched & reading corrected"], h: ["Hafal", "Memorised (can recite without looking)"], l: ["Lancar", "Fluent: recited in prayer / to a teacher"] };
 const PROG_ID = { t: ["Talaqi", "Sudah menonton rekaman & membetulkan bacaan"], h: ["Hafal", "Sudah hafal (bisa dibaca tanpa melihat)"], l: ["Lancar", "Lancar: dibaca dalam shalat / disetorkan"] };
@@ -991,7 +994,7 @@ Object.assign(PAGE_META.en, {
     progInfo2: "Tick each part as you go. A surah that crosses juz boundaries has one set of boxes per part. Saved in this browser only.",
     progAll: "Overall", composedNote: "The Arabic name is written in Uthmani script, fully vowelled. Where the word appears in the mushaf, its spelling is copied from there.",
     searchSurah: "Search juz, surah name or number…",
-    juzHafal: "memorised", playPart: "Play this part"
+    juzHafal: "memorised", notesBadge: "Notes", playPart: "Play this part"
 });
 Object.assign(PAGE_META.id, {
     title: "Al-Qur'an 30 Juz — Belajar & Menghafal",
@@ -1007,7 +1010,7 @@ Object.assign(PAGE_META.id, {
     progInfo2: "Centang setiap bagian yang sudah dicapai. Surah yang melintasi batas juz memiliki kotak untuk setiap bagiannya. Tersimpan di browser ini saja.",
     progAll: "Keseluruhan", composedNote: "Nama Arab ditulis dengan huruf Utsmani berharakat lengkap. Jika kata itu ada dalam mushaf, ejaannya disalin dari sana.",
     searchSurah: "Cari juz, nama atau nomor surah…",
-    juzHafal: "hafal", playPart: "Putar bagian ini"
+    juzHafal: "hafal", notesBadge: "Catatan", playPart: "Putar bagian ini"
 });
 PAGE_META.en.tocSearch = PAGE_META.en.searchSurah;
 PAGE_META.id.tocSearch = PAGE_META.id.searchSurah;
@@ -1929,11 +1932,737 @@ const METHOD = {
   }
 };
 
+/* =====================================================================
+   Juz 30 (continued): Al-Qadr (97) – An-Nas (114) — study notes (Indonesian & English)
+   Same shape as SURAHS, without Talaqi fields (no class number / recording).
+   ===================================================================== */
+const EXTRA_NOTES = [
+{
+  s: 97,
+  mean: { id: "Kemuliaan (Malam Lailatul Qadar)", en: "The Decree (The Night of Power)" },
+  theme: {
+    id: "Kemuliaan malam turunnya Al-Qur'an. Allah menurunkan Al-Qur'an pada Lailatul Qadar, malam yang lebih baik daripada seribu bulan. Malaikat dan Ruh (Jibril) turun dengan izin Rabb mereka untuk setiap urusan, dan malam itu penuh kesejahteraan hingga terbit fajar.",
+    en: "The honour of the night the Qur'an came down. Allah sent the Qur'an down on Laylat al-Qadr, a night better than a thousand months. The angels and the Spirit (Jibrīl) descend by their Lord's permission with every decree, and the night is peace until the break of dawn."
+  },
+  chunks: [
+    [1, 3, { id: "Al-Qur'an diturunkan pada Lailatul Qadar — lebih baik dari seribu bulan", en: "The Qur'an revealed on Laylat al-Qadr — better than a thousand months" }],
+    [4, 5, { id: "Malaikat & Ruh turun; malam penuh kesejahteraan hingga fajar", en: "Angels & the Spirit descend; peace until dawn" }]
+  ],
+  lessons: {
+    id: [
+      "Kemuliaan Lailatul Qadar berasal dari Al-Qur'an yang turun di dalamnya — maka cara terbaik memuliakannya adalah dengan Al-Qur'an: membaca, menghafal, dan mengamalkannya.",
+      "Seribu bulan lebih dari 83 tahun: satu malam ibadah yang diterima bisa melampaui umur seseorang.",
+      "Waktunya dirahasiakan di antara malam-malam ganjil sepuluh terakhir Ramadhan, agar kita bersungguh-sungguh di semuanya."
+    ],
+    en: [
+      "Laylat al-Qadr is honoured because the Qur'an came down in it — so the best way to honour it is with the Qur'an: reciting, memorising and living by it.",
+      "A thousand months is over 83 years: one night of accepted worship can outweigh a lifetime.",
+      "Its date is hidden among the odd nights of the last ten of Ramadan, so that we strive in all of them."
+    ]
+  },
+  tips: {
+    id: [
+      "Hanya 5 ayat; frasa <b>“lailatul-qadr”</b> disebut 3 kali (ayat 1, 2, 3) — tiga kali penyebutan menegaskan keagungannya.",
+      "Ayat 2 <b>“wa mā adrāka mā lailatul-qadr”</b> berpola sama dengan Al-Qari‘ah ayat 3 dan Al-Humazah ayat 5 — perhatikan kata setelah “mā”.",
+      "Ayat 4 adalah ayat terpanjang: hafalkan per frasa — <i>tanazzalul-malā'ikatu war-rūḥu fīhā</i> / <i>bi-idzni rabbihim</i> / <i>min kulli amr</i>."
+    ],
+    en: [
+      "Only 5 ayahs; the phrase <b>“laylatul-qadr”</b> occurs 3 times (ayahs 1, 2, 3) — the repetition stresses its greatness.",
+      "Ayah 2 <b>“wa mā adrāka mā laylatul-qadr”</b> follows the same pattern as Al-Qari'ah ayah 3 and Al-Humazah ayah 5 — watch the word after “mā”.",
+      "Ayah 4 is the longest: learn it phrase by phrase — <i>tanazzalul-malā'ikatu war-rūḥu fīhā</i> / <i>bi-idhni rabbihim</i> / <i>min kulli amr</i>."
+    ]
+  },
+  riwayat: [
+    { id: "“Siapa yang menghidupkan Lailatul Qadar karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.”", en: "“Whoever stands in prayer on Laylat al-Qadr out of faith and seeking reward, his previous sins are forgiven.”", ref: "HR. Al-Bukhari no. 1901; Muslim no. 760" },
+    { id: "“Carilah Lailatul Qadar pada malam ganjil dari sepuluh malam terakhir Ramadhan.”", en: "“Seek Laylat al-Qadr in the odd nights of the last ten of Ramadan.”", ref: "HR. Al-Bukhari no. 2017" },
+    { id: "‘Aisyah r.a. bertanya doa apa yang dibaca bila mendapati Lailatul Qadar; Nabi ﷺ mengajarkan: “Allāhumma innaka ‘afuwwun tuḥibbul-‘afwa fa‘fu ‘annī.”", en: "‘Ā'ishah asked what to say if she found Laylat al-Qadr; the Prophet ﷺ taught: “Allāhumma innaka ‘afuwwun tuḥibbul-‘afwa fa‘fu ‘annī.”", ref: "HR. At-Tirmidzi no. 3513 (hasan shahih menurut At-Tirmidzi); Ibnu Majah no. 3850" }
+  ]
+},
+{
+  s: 98,
+  mean: { id: "Bukti yang Nyata", en: "The Clear Proof" },
+  theme: {
+    id: "Bukti yang nyata dan inti agama. Ahli Kitab dan kaum musyrik tidak akan lepas dari kekafiran sampai datang bukti yang nyata: seorang Rasul yang membacakan lembaran-lembaran suci. Ironisnya, mereka justru berpecah setelah bukti itu datang. Padahal perintahnya sederhana: menyembah Allah dengan ikhlas, lurus, mendirikan shalat, dan menunaikan zakat. Surah ditutup dengan dua golongan: seburuk-buruk makhluk dan sebaik-baik makhluk.",
+    en: "The clear proof and the core of religion. The People of the Book and the polytheists would not leave disbelief until the clear proof came: a Messenger reciting purified scriptures. Yet they divided only after it came. The command was simple: worship Allah sincerely and upright, establish prayer and give zakāh. The surah ends with two groups: the worst of creatures and the best of creatures."
+  },
+  chunks: [
+    [1, 3, { id: "Bukti yang nyata: Rasul yang membacakan lembaran-lembaran suci", en: "The clear proof: a Messenger reciting purified scriptures" }],
+    [4, 5, { id: "Berpecah setelah bukti datang; inti perintah: ikhlas, shalat, zakat", en: "Division after the proof; the core command: sincerity, prayer, zakāh" }],
+    [6, 8, { id: "Seburuk-buruk makhluk vs sebaik-baik makhluk; ridha Allah", en: "The worst of creatures vs the best; Allah's good pleasure" }]
+  ],
+  lessons: {
+    id: [
+      "Ayat 5 merangkum agama: ibadah yang ikhlas (<i>mukhlisīna lahud-dīn</i>), lurus (<i>ḥunafā'</i>), shalat, dan zakat — inilah <i>dīnul-qayyimah</i>.",
+      "Ilmu tanpa ketulusan bisa menjadi sebab perpecahan (ayat 4) — belajarlah untuk taat, bukan untuk berbantah.",
+      "Puncak balasan di ayat 8 bukan hanya surga, tetapi saling ridha antara Allah dan hamba-Nya — dan itu untuk siapa yang takut kepada Rabbnya."
+    ],
+    en: [
+      "Ayah 5 sums up the religion: sincere worship (<i>mukhlisīna lahud-dīn</i>), upright (<i>ḥunafā'</i>), prayer and zakāh — that is <i>dīnul-qayyimah</i>.",
+      "Knowledge without sincerity can become a cause of division (ayah 4) — learn in order to obey, not to argue.",
+      "The peak of reward in ayah 8 is not only Paradise but mutual pleasure between Allah and His servant — for whoever fears his Lord."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1 dan 6 sama-sama memuat <b>“…min ahlil-kitābi wal-musyrikīn”</b> — ayat 1 tentang keadaan mereka sebelum bukti, ayat 6 tentang balasan mereka.",
+      "Ayat 6 dan 7 pasangan berlawanan: <b>“…ulā'ika hum syarrul-bariyyah”</b> vs <b>“…ulā'ika hum khairul-bariyyah”</b>.",
+      "Kata <b>“al-bayyinah”</b> menutup ayat 1 dan 4; kata <b>“qayyimah”</b> menutup ayat 3 dan 5 — dua pasang “jangkar” akhir ayat.",
+      "Ayat 5 dan 8 panjang: pecah menjadi 3–4 frasa dan hafalkan per frasa."
+    ],
+    en: [
+      "Ayahs 1 and 6 both contain <b>“…min ahlil-kitābi wal-mushrikīn”</b> — ayah 1 is their state before the proof, ayah 6 their recompense.",
+      "Ayahs 6 and 7 are opposites: <b>“…ulā'ika hum sharrul-bariyyah”</b> vs <b>“…ulā'ika hum khairul-bariyyah”</b>.",
+      "The word <b>“al-bayyinah”</b> ends ayahs 1 and 4; <b>“qayyimah”</b> ends ayahs 3 and 5 — two pairs of ending anchors.",
+      "Ayahs 5 and 8 are long: split each into 3–4 phrases and memorise phrase by phrase."
+    ]
+  },
+  riwayat: [
+    { id: "Nabi ﷺ bersabda kepada Ubay bin Ka‘b r.a.: “Allah memerintahkanku untuk membacakan kepadamu ‘Lam yakunil-ladzīna kafarū’.” Ubay bertanya, “Dia menyebut namaku?” Nabi menjawab, “Ya,” maka Ubay menangis.", en: "The Prophet ﷺ said to Ubayy ibn Ka‘b: “Allah has commanded me to recite to you ‘Lam yakunil-ladhīna kafarū’.” Ubayy asked, “He named me?” He said, “Yes,” and Ubayy wept.", ref: "HR. Al-Bukhari no. 4959; Muslim no. 799" }
+  ]
+},
+{
+  s: 99,
+  mean: { id: "Guncangan", en: "The Earthquake" },
+  theme: {
+    id: "Bumi menjadi saksi. Ketika bumi diguncang dengan guncangan dahsyatnya dan mengeluarkan beban-bebannya, manusia bertanya: ada apa dengannya? Hari itu bumi menceritakan beritanya karena Rabbmu memerintahkannya. Manusia keluar berkelompok untuk diperlihatkan amal mereka: kebaikan dan keburukan seberat zarrah pun akan dilihat.",
+    en: "The earth as witness. When the earth is shaken with its quake and throws out its burdens, man asks: what is wrong with it? That Day it will tell its news, because your Lord inspired it. People come out in scattered groups to be shown their deeds: good or evil the weight of an atom will be seen."
+  },
+  chunks: [
+    [1, 3, { id: "Bumi diguncang & mengeluarkan bebannya; manusia bertanya", en: "The earth quakes & throws out its burdens; man asks" }],
+    [4, 5, { id: "Bumi menceritakan beritanya atas perintah Allah", en: "The earth tells its news by Allah's command" }],
+    [6, 8, { id: "Manusia diperlihatkan amalnya — seberat zarrah pun", en: "People are shown their deeds — even an atom's weight" }]
+  ],
+  lessons: {
+    id: [
+      "Tidak ada amal yang terlalu kecil: senyum, satu ayat, satu sedekah kecil — dan tidak ada dosa yang terlalu kecil untuk diremehkan.",
+      "Bumi tempat kita bersujud dan bermaksiat akan bersaksi — pilihlah apa yang akan ia ceritakan tentang kita.",
+      "Nabi ﷺ menyebut ayat 7–8 sebagai ayat yang “menyeluruh lagi unik” — satu kaidah yang mencakup seluruh amal."
+    ],
+    en: [
+      "No deed is too small: a smile, one ayah, a small charity — and no sin is too small to take lightly.",
+      "The earth on which we prostrate and sin will testify — choose what it will report about us.",
+      "The Prophet ﷺ called ayahs 7–8 a “comprehensive and unique” verse — one rule covering every deed."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 4 dan 6 sama-sama dibuka <b>“yauma'idzin”</b> — penanda bagian kedua dan ketiga.",
+      "Ayat 7 dan 8 hampir sama: <b>“fa-man … khairan yarah”</b> vs <b>“wa man … syarran yarah”</b> — perhatikan <i>fa</i> lalu <i>wa</i>.",
+      "Akhiran ayat 1–5 berima <b>“-hā”</b> (zilzālahā, atsqālahā, mā lahā, akhbārahā, lahā) — gunakan sebagai irama hafalan."
+    ],
+    en: [
+      "Ayahs 4 and 6 both open with <b>“yawma'idhin”</b> — a marker for the second and third parts.",
+      "Ayahs 7 and 8 are almost identical: <b>“fa-man … khairan yarah”</b> vs <b>“wa man … sharran yarah”</b> — note <i>fa</i> then <i>wa</i>.",
+      "Ayahs 1–5 rhyme in <b>“-hā”</b> (zilzālahā, athqālahā, mā lahā, akhbārahā, lahā) — use the rhythm to memorise."
+    ]
+  },
+  riwayat: [
+    { id: "Nabi ﷺ ditanya tentang keledai (apakah ada zakatnya); beliau bersabda tidak ada yang diturunkan tentangnya kecuali ayat yang menyeluruh dan unik ini: “Fa-man ya‘mal mitsqāla dzarratin khairan yarah, wa man ya‘mal mitsqāla dzarratin syarran yarah.”", en: "The Prophet ﷺ was asked about donkeys (whether zakāh is due on them); he said nothing had been revealed about them except this comprehensive, unique verse: “Whoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it.”", ref: "HR. Al-Bukhari no. 2371; Muslim no. 987" }
+  ]
+},
+{
+  s: 100,
+  mean: { id: "Kuda yang Berlari Kencang", en: "The Chargers" },
+  theme: {
+    id: "Manusia yang tidak tahu berterima kasih. Allah bersumpah dengan kuda-kuda perang yang berlari kencang terengah-engah, memercikkan api dari hentakan kukunya, menyerbu di waktu subuh, menerbangkan debu, dan menembus ke tengah kumpulan musuh. Lalu inti surah: manusia sangat ingkar kepada Rabbnya, ia sendiri menyaksikannya, dan cintanya kepada harta sangat berlebihan. Tidakkah ia tahu apa yang terjadi ketika isi kubur dibongkar dan isi hati ditampakkan?",
+    en: "Man's ingratitude. Allah swears by the war horses charging and panting, striking sparks with their hooves, raiding at dawn, raising dust and plunging into the midst of the enemy. Then the core: man is ungrateful to his Lord, he himself witnesses it, and his love of wealth is intense. Does he not know what happens when the graves are overturned and what is in the hearts is laid bare?"
+  },
+  chunks: [
+    [1, 5, { id: "Sumpah dengan kuda-kuda perang yang berlari kencang", en: "Oaths by the charging war horses" }],
+    [6, 8, { id: "Manusia ingkar kepada Rabbnya dan sangat mencintai harta", en: "Man is ungrateful to his Lord and loves wealth intensely" }],
+    [9, 11, { id: "Isi kubur dibongkar, isi hati ditampakkan; Allah Maha Mengetahui", en: "Graves overturned, hearts laid bare; Allah is fully aware" }]
+  ],
+  lessons: {
+    id: [
+      "Kuda yang setia berlari demi tuannya hingga terengah-engah, sementara manusia sering ingkar kepada Rabb yang memberinya segalanya — perbandingan yang menyentak.",
+      "Ayat 10: yang dinilai bukan hanya amal lahir, tetapi juga niat dan isi hati.",
+      "Cinta harta (<i>ḥubbul-khair</i>) adalah fitrah, tetapi menjadi tercela bila “syadīd” — berlebihan hingga melalaikan syukur."
+    ],
+    en: [
+      "A horse runs for its master till it pants, while man is often ungrateful to the Lord who gave him everything — a striking comparison.",
+      "Ayah 10: what is judged is not only outward deeds but intentions and what lies in the heart.",
+      "Love of wealth (<i>ḥubbul-khair</i>) is natural, but blameworthy when “shadīd” — so intense that it crowds out gratitude."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1–5: bayangkan satu adegan berurutan — berlari (<b>ḍabḥā</b>) → percikan api (<b>qadḥā</b>) → menyerbu subuh (<b>ṣubḥā</b>) → debu (<b>naq‘ā</b>) → menembus kumpulan (<b>jam‘ā</b>).",
+      "Ayat 2–5 diawali <b>“fa-”</b> (fal-mūriyāti, fal-mughīrāti, fa-atsarna, fa-wasaṭna); hanya ayat 1 yang diawali <b>“wa”</b>.",
+      "Ayat 6–8 berpola <b>“inna … la-”</b>, <b>“wa innahū … la-”</b>, <b>“wa innahū … la-”</b> (lakanūd, lasyahīd, lasyadīd) — rima <i>-īd/-ūd</i>.",
+      "Ayat 9–10 sejajar: <b>“mā fil-qubūr”</b> dan <b>“mā fiṣ-ṣudūr”</b>."
+    ],
+    en: [
+      "Ayahs 1–5: picture one scene in order — charging (<b>ḍabḥā</b>) → sparks (<b>qadḥā</b>) → dawn raid (<b>ṣubḥā</b>) → dust (<b>naq‘ā</b>) → into the midst (<b>jam‘ā</b>).",
+      "Ayahs 2–5 begin with <b>“fa-”</b> (fal-mūriyāti, fal-mughīrāti, fa-atharna, fa-wasaṭna); only ayah 1 begins with <b>“wa”</b>.",
+      "Ayahs 6–8 follow <b>“inna … la-”</b>, <b>“wa innahū … la-”</b>, <b>“wa innahū … la-”</b> (lakanūd, lashahīd, lashadīd) — the <i>-īd/-ūd</i> rhyme.",
+      "Ayahs 9–10 run parallel: <b>“mā fil-qubūr”</b> and <b>“mā fiṣ-ṣudūr”</b>."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 101,
+  mean: { id: "Hari Kiamat yang Menggetarkan", en: "The Striking Calamity" },
+  theme: {
+    id: "Timbangan amal. Al-Qari‘ah — hari yang mengetuk hati dengan kedahsyatannya — diulang tiga kali untuk menggugah. Hari itu manusia seperti laron yang beterbangan dan gunung seperti bulu yang dihambur-hamburkan. Lalu penentuannya: siapa yang berat timbangannya berada dalam kehidupan yang memuaskan; siapa yang ringan timbangannya, tempat kembalinya Hawiyah — api yang sangat panas.",
+    en: "The scales of deeds. Al-Qāri‘ah — the day that strikes hearts with its terror — is named three times to awaken us. That Day people will be like scattered moths and mountains like fluffed wool. Then the outcome: whoever's scales are heavy will be in a pleasing life; whoever's scales are light, his abode is Hāwiyah — a blazing Fire."
+  },
+  chunks: [
+    [1, 3, { id: "Al-Qari‘ah! Apakah Al-Qari‘ah itu?", en: "The Striking Calamity! What is it?" }],
+    [4, 5, { id: "Manusia seperti laron, gunung seperti bulu", en: "People like moths, mountains like wool" }],
+    [6, 11, { id: "Timbangan berat → kehidupan memuaskan; ringan → Hawiyah", en: "Heavy scales → a pleasing life; light → Hāwiyah" }]
+  ],
+  lessons: {
+    id: [
+      "Yang ditimbang adalah amal, bukan banyaknya kesibukan — perbanyak amal yang berat di timbangan seperti akhlak mulia dan dzikir.",
+      "Gambaran laron yang beterbangan tanpa arah menunjukkan kebingungan manusia yang tidak menyiapkan diri.",
+      "Gunung yang kokoh menjadi seperti bulu: apa yang tampak kuat di dunia tidak berarti apa-apa di hari itu."
+    ],
+    en: [
+      "What is weighed is deeds, not busyness — increase the deeds that are heavy on the scale, such as good character and remembrance of Allah.",
+      "Moths flying with no direction show the bewilderment of those who did not prepare.",
+      "Firm mountains become like wool: what seems strong in this world means nothing on that Day."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1–3: kata <b>“al-qāri‘ah”</b> tiga kali dengan tambahan bertahap — <i>al-qāri‘ah / mal-qāri‘ah / wa mā adrāka mal-qāri‘ah</i>.",
+      "Ayat 6 dan 8 sejajar: <b>“fa-ammā man tsaqulat mawāzīnuh”</b> vs <b>“wa ammā man khaffat mawāzīnuh”</b>.",
+      "Ayat 10 <b>“wa mā adrāka mā hiyah”</b> diakhiri <i>hā' saktah</i> — sama seperti pola pertanyaan di ayat 3, tetapi kata penutupnya <b>hiyah</b>.",
+      "Ayat 4–5 berpasangan dengan perumpamaan: <b>kal-farāsyil-mabtsūts</b> / <b>kal-‘ihnil-manfūsy</b>."
+    ],
+    en: [
+      "Ayahs 1–3: the word <b>“al-qāri‘ah”</b> three times, growing each time — <i>al-qāri‘ah / mal-qāri‘ah / wa mā adrāka mal-qāri‘ah</i>.",
+      "Ayahs 6 and 8 run parallel: <b>“fa-ammā man thaqulat mawāzīnuh”</b> vs <b>“wa ammā man khaffat mawāzīnuh”</b>.",
+      "Ayah 10 <b>“wa mā adrāka mā hiyah”</b> ends in a pausal <i>hā'</i> — the same question pattern as ayah 3, but closing with <b>hiyah</b>.",
+      "Ayahs 4–5 pair two similes: <b>kal-farāshil-mabthūth</b> / <b>kal-‘ihnil-manfūsh</b>."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 102,
+  mean: { id: "Bermegah-megahan", en: "Competition for More" },
+  theme: {
+    id: "Lalai karena berbangga-banggaan. Berlomba memperbanyak harta, anak, dan kebanggaan telah melalaikan manusia sampai mereka masuk kubur. Allah memperingatkan dua kali: kelak kalian akan mengetahui. Seandainya kalian tahu dengan ilmu yakin, kalian pasti melihat neraka — dan kemudian benar-benar melihatnya dengan mata yakin. Lalu kalian pasti ditanya tentang setiap nikmat.",
+    en: "Distracted by rivalry. Competing for more wealth, children and pride has distracted people until they reach the graves. Allah warns twice: you will come to know. If you knew with knowledge of certainty, you would see Hell — and then you will see it with the eye of certainty. Then you will be asked about every pleasure."
+  },
+  chunks: [
+    [1, 2, { id: "Lalai karena berbangga-banggaan sampai masuk kubur", en: "Distracted by rivalry until the graves" }],
+    [3, 5, { id: "Peringatan berulang: kelak kalian akan mengetahui", en: "Repeated warning: you will come to know" }],
+    [6, 8, { id: "Melihat neraka dengan mata yakin; ditanya tentang nikmat", en: "Seeing Hell with certainty; asked about every pleasure" }]
+  ],
+  lessons: {
+    id: [
+      "“Ḥattā zurtumul-maqābir” — kubur disebut sebagai “kunjungan”: kita hanya singgah di sana, perjalanan masih berlanjut.",
+      "Ada tingkatan keyakinan: ‘ilmul-yaqīn (mengetahui) lalu ‘ainul-yaqīn (menyaksikan) — beruntunglah yang yakin sebelum menyaksikan.",
+      "Setiap nikmat akan ditanya (ayat 8): air dingin, kesehatan, waktu luang — syukur adalah persiapan menjawabnya."
+    ],
+    en: [
+      "“Ḥattā zurtumul-maqābir” — the grave is called a “visit”: we only stop there; the journey continues.",
+      "There are levels of certainty: ‘ilm al-yaqīn (knowing) then ‘ayn al-yaqīn (seeing) — blessed is whoever is certain before seeing.",
+      "Every pleasure will be asked about (ayah 8): cool water, health, free time — gratitude is how we prepare our answer."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 3–4: <b>“kallā saufa ta‘lamūn, tsumma kallā saufa ta‘lamūn”</b> — mirip An-Naba' ayat 4–5 <b>“kallā saya‘lamūn, tsumma kallā saya‘lamūn”</b>. Di sini <b>saufa</b> dan orang kedua (<i>ta-</i>).",
+      "Kata <b>“tsumma”</b> membuka ayat 4, 7, dan 8 — tiga tahap yang semakin dekat.",
+      "Ayat 5 dan 7 memasangkan <b>‘ilmal-yaqīn</b> dan <b>‘ainal-yaqīn</b>; ayat 6 dan 7 sama-sama memuat <b>“latarawunna…”</b> (ayat 7 didahului <i>tsumma</i>)."
+    ],
+    en: [
+      "Ayahs 3–4: <b>“kallā sawfa ta‘lamūn, thumma kallā sawfa ta‘lamūn”</b> — like An-Naba ayahs 4–5 <b>“kallā saya‘lamūn, thumma kallā saya‘lamūn”</b>. Here it is <b>sawfa</b> and the second person (<i>ta-</i>).",
+      "<b>“Thumma”</b> opens ayahs 4, 7 and 8 — three stages drawing ever closer.",
+      "Ayahs 5 and 7 pair <b>‘ilmal-yaqīn</b> and <b>‘aynal-yaqīn</b>; ayahs 6 and 7 both contain <b>“latarawunna…”</b> (ayah 7 after <i>thumma</i>)."
+    ]
+  },
+  riwayat: [
+    { id: "‘Abdullah bin Asy-Syikhkhir r.a.: Nabi ﷺ membaca “Alhākumut-takātsur”, lalu bersabda: “Anak Adam berkata: hartaku, hartaku! Padahal hartamu hanyalah apa yang engkau makan lalu habis, engkau pakai lalu usang, atau engkau sedekahkan lalu engkau simpan (untuk akhirat).”", en: "‘Abdullāh ibn ash-Shikhkhīr: the Prophet ﷺ recited “Alhākumut-takāthur” and said: “The son of Adam says: my wealth, my wealth! But what is yours of your wealth except what you ate and used up, wore and wore out, or gave in charity and so sent ahead?”", ref: "HR. Muslim no. 2958" }
+  ]
+},
+{
+  s: 103,
+  mean: { id: "Masa / Waktu", en: "Time" },
+  theme: {
+    id: "Empat syarat selamat dari kerugian. Demi masa, sungguh manusia benar-benar dalam kerugian — kecuali orang yang beriman, beramal saleh, saling menasihati dalam kebenaran, dan saling menasihati dalam kesabaran. Surah yang sangat pendek ini memuat seluruh jalan keselamatan dalam tiga ayat.",
+    en: "Four conditions to escape loss. By time, mankind is surely in loss — except those who believe, do righteous deeds, urge one another to the truth and urge one another to patience. In three ayahs this short surah holds the whole path of salvation."
+  },
+  chunks: [
+    [1, 2, { id: "Demi masa — manusia dalam kerugian", en: "By time — mankind is in loss" }],
+    [3, 3, { id: "Kecuali: iman, amal saleh, saling menasihati dalam kebenaran & kesabaran", en: "Except: faith, righteous deeds, mutual counsel to truth & patience" }]
+  ],
+  lessons: {
+    id: [
+      "Waktu adalah modal utama: setiap detik yang berlalu tanpa empat hal ini adalah kerugian.",
+      "Dua syarat untuk diri sendiri (iman, amal) dan dua untuk orang lain (menasihati dalam kebenaran dan kesabaran) — keselamatan tidak egois.",
+      "Ibnu Katsir menukil dari Imam Asy-Syafi‘i bahwa seandainya manusia merenungkan surah ini, niscaya ia mencukupi mereka."
+    ],
+    en: [
+      "Time is our main capital: every second that passes without these four is a loss.",
+      "Two conditions concern oneself (faith, deeds) and two concern others (counsel to truth and to patience) — salvation is not selfish.",
+      "Ibn Kathīr reports from Imam ash-Shāfi‘ī that if people reflected on this surah, it would suffice them."
+    ]
+  },
+  tips: {
+    id: [
+      "Hitung empat syarat di ayat 3 dengan jari: <b>āmanū</b> · <b>‘amiluṣ-ṣāliḥāt</b> · <b>tawāṣau bil-ḥaqq</b> · <b>tawāṣau biṣ-ṣabr</b>.",
+      "Bandingkan dengan Al-Balad ayat 17: <b>“…wa tawāṣau biṣ-ṣabri wa tawāṣau bil-marḥamah”</b> — urutan dan pasangannya berbeda.",
+      "Biasakan membacanya di rakaat kedua shalat sunnah sebagai murajaah ringan."
+    ],
+    en: [
+      "Count the four conditions in ayah 3 on your fingers: <b>āmanū</b> · <b>‘amiluṣ-ṣāliḥāt</b> · <b>tawāṣaw bil-ḥaqq</b> · <b>tawāṣaw biṣ-ṣabr</b>.",
+      "Compare Al-Balad ayah 17: <b>“…wa tawāṣaw biṣ-ṣabri wa tawāṣaw bil-marḥamah”</b> — the order and pairing differ.",
+      "Recite it in the second rak‘ah of voluntary prayers as light review."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 104,
+  mean: { id: "Pengumpat", en: "The Slanderer" },
+  theme: {
+    id: "Bahaya lisan dan cinta harta. Celakalah setiap pengumpat dan pencela, yang mengumpulkan harta dan menghitung-hitungnya, mengira hartanya akan mengekalkannya. Sekali-kali tidak! Ia pasti dilemparkan ke dalam Al-Huthamah: api Allah yang dinyalakan, yang naik sampai ke hati, tertutup rapat atas mereka, pada tiang-tiang yang panjang.",
+    en: "The danger of the tongue and love of wealth. Woe to every slanderer and backbiter, who gathers wealth and counts it, thinking his wealth will make him immortal. No! He will be thrown into al-Ḥuṭamah: the kindled Fire of Allah that rises over the hearts, closed in upon them, in extended columns."
+  },
+  chunks: [
+    [1, 3, { id: "Pengumpat & pencela yang menumpuk harta, mengira harta mengekalkannya", en: "The slanderer who hoards wealth, thinking it makes him immortal" }],
+    [4, 9, { id: "Al-Huthamah: api Allah yang naik sampai ke hati", en: "Al-Ḥuṭamah: Allah's Fire rising over the hearts" }]
+  ],
+  lessons: {
+    id: [
+      "<i>Humazah</i> (mencela dengan isyarat/perbuatan) dan <i>lumazah</i> (mencela dengan lisan) — dosa lisan dan sikap sama-sama berat.",
+      "Mengira harta mengekalkan adalah ilusi; yang kekal adalah amal yang dikirim ke akhirat.",
+      "Api itu “naik sampai ke hati” (ayat 7) — balasan setimpal bagi hati yang penuh kesombongan dan dengki."
+    ],
+    en: [
+      "<i>Humazah</i> (mocking by gesture or deed) and <i>lumazah</i> (mocking with the tongue) — sins of speech and behaviour are both grave.",
+      "Thinking wealth brings immortality is an illusion; what lasts is the deeds sent ahead.",
+      "The Fire “rises over the hearts” (ayah 7) — a fitting recompense for hearts full of arrogance and envy."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1 <b>“humazatil-lumazah”</b> — dua kata berima, mudah diingat sebagai pasangan.",
+      "Ayat 5 <b>“wa mā adrāka mal-ḥuṭamah”</b> — pola yang sama dengan Al-Qadr ayat 2 dan Al-Qari‘ah ayat 3.",
+      "Ayat 4–9 berakhiran <b>“-ah”</b> (al-ḥuṭamah, al-mūqadah, al-af'idah, mu'ṣadah, mumaddadah) — ikuti iramanya."
+    ],
+    en: [
+      "Ayah 1 <b>“humazatil-lumazah”</b> — two rhyming words, easy to remember as a pair.",
+      "Ayah 5 <b>“wa mā adrāka mal-ḥuṭamah”</b> — the same pattern as Al-Qadr ayah 2 and Al-Qari'ah ayah 3.",
+      "Ayahs 4–9 end in <b>“-ah”</b> (al-ḥuṭamah, al-mūqadah, al-af'idah, mu'ṣadah, mumaddadah) — follow the rhythm."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 105,
+  mean: { id: "Gajah", en: "The Elephant" },
+  theme: {
+    id: "Allah menjaga Rumah-Nya. Tidakkah engkau perhatikan bagaimana Rabbmu bertindak terhadap pasukan bergajah yang hendak menghancurkan Ka‘bah? Allah menggagalkan tipu daya mereka, mengirim burung-burung berbondong-bondong yang melempari mereka dengan batu dari tanah yang terbakar, hingga mereka seperti daun yang dimakan ulat.",
+    en: "Allah protects His House. Have you not seen how your Lord dealt with the army of the elephant that came to destroy the Ka‘bah? Allah foiled their plot and sent flocks of birds pelting them with stones of baked clay, leaving them like chewed-up straw."
+  },
+  chunks: [
+    [1, 2, { id: "Pasukan bergajah dan tipu daya mereka yang digagalkan", en: "The army of the elephant and their foiled plot" }],
+    [3, 5, { id: "Burung-burung, batu dari tanah terbakar, seperti daun dimakan ulat", en: "Birds, stones of baked clay, like eaten straw" }]
+  ],
+  lessons: {
+    id: [
+      "Peristiwa ini terjadi menjelang kelahiran Nabi ﷺ (menurut pendapat yang masyhur, pada tahun yang sama) — sebuah pendahuluan bagi risalah.",
+      "Kekuatan materi (gajah, pasukan besar) tidak berarti di hadapan kehendak Allah, bahkan dengan perantara burung kecil.",
+      "Pelindung sejati Ka‘bah adalah Allah — dan Dia pula pelindung orang-orang yang menjaga agama-Nya."
+    ],
+    en: [
+      "This took place shortly before the Prophet's ﷺ birth (in the same year, according to the well-known view) — a prelude to the message.",
+      "Material power (elephants, a large army) is nothing before Allah's will, even through small birds.",
+      "The true protector of the Ka‘bah is Allah — and He protects those who safeguard His religion."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1 <b>“alam tara kaifa fa‘ala rabbuka bi-aṣḥābil-fīl”</b> sama dengan pembuka Al-Fajr ayat 6 <b>“alam tara kaifa fa‘ala rabbuka bi-‘ād”</b> — bedanya hanya akhiran.",
+      "Ayat 1 dan 2 sama-sama dibuka <b>“alam”</b>; ayat 3 dan 5 menceritakan tindakan Allah (<b>arsala</b>, <b>ja‘alahum</b>).",
+      "Hafalkan sebagai kisah berurutan: pasukan → tipu daya gagal → burung → batu → hancur."
+    ],
+    en: [
+      "Ayah 1 <b>“alam tara kaifa fa‘ala rabbuka bi-aṣḥābil-fīl”</b> matches the opening of Al-Fajr ayah 6 <b>“alam tara kaifa fa‘ala rabbuka bi-‘ād”</b> — only the ending differs.",
+      "Ayahs 1 and 2 both open with <b>“alam”</b>; ayahs 3 and 5 tell Allah's actions (<b>arsala</b>, <b>ja‘alahum</b>).",
+      "Memorise it as a story in order: army → foiled plot → birds → stones → destroyed."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 106,
+  mean: { id: "Suku Quraisy", en: "Quraysh" },
+  theme: {
+    id: "Syukur atas rasa aman dan makanan. Karena kebiasaan suku Quraisy — perjalanan dagang musim dingin dan musim panas yang aman — hendaklah mereka menyembah Rabb pemilik Ka‘bah ini, yang memberi mereka makan untuk menghilangkan lapar dan memberi rasa aman dari ketakutan.",
+    en: "Gratitude for security and food. For the custom of Quraysh — their safe trade journeys of winter and summer — let them worship the Lord of this House, who fed them against hunger and made them safe from fear."
+  },
+  chunks: [
+    [1, 2, { id: "Kebiasaan Quraisy: perjalanan musim dingin & musim panas", en: "The custom of Quraysh: the winter and summer journeys" }],
+    [3, 4, { id: "Sembahlah Rabb Ka‘bah yang memberi makan dan rasa aman", en: "Worship the Lord of the House who gave food and safety" }]
+  ],
+  lessons: {
+    id: [
+      "Dua nikmat dasar kehidupan — makanan dan rasa aman — disebut bersama; keduanya menuntut syukur dalam bentuk ibadah.",
+      "Banyak mufassir mengaitkan surah ini dengan Al-Fil sebelumnya: Allah menyelamatkan Ka‘bah agar Quraisy tetap aman dan beribadah kepada-Nya.",
+      "Kemakmuran ekonomi adalah sarana, tujuannya tetap “fal-ya‘budū rabba hādzal-bait”."
+    ],
+    en: [
+      "The two basic blessings of life — food and security — are mentioned together; both call for gratitude through worship.",
+      "Many exegetes link this surah to Al-Fil before it: Allah saved the Ka‘bah so Quraysh would remain safe and worship Him.",
+      "Economic prosperity is a means; the goal remains “fal-ya‘budū rabba hādhal-bait”."
+    ]
+  },
+  tips: {
+    id: [
+      "Kata <b>“īlāf”</b> diulang di ayat 1 dan 2: <b>li-īlāfi quraisy / īlāfihim riḥlatasy-syitā'i waṣ-ṣaif</b>.",
+      "Ayat 4 berpasangan: <b>aṭ‘amahum min jū‘</b> / <b>wa āmanahum min khauf</b> — lapar ↔ makan, takut ↔ aman.",
+      "Baca sambung dengan Al-Fil untuk memudahkan urutan surah."
+    ],
+    en: [
+      "The word <b>“īlāf”</b> is repeated in ayahs 1 and 2: <b>li-īlāfi quraysh / īlāfihim riḥlatash-shitā'i waṣ-ṣaif</b>.",
+      "Ayah 4 pairs: <b>aṭ‘amahum min jū‘</b> / <b>wa āmanahum min khawf</b> — hunger ↔ food, fear ↔ safety.",
+      "Recite it right after Al-Fil to fix the order of surahs."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 107,
+  mean: { id: "Barang yang Berguna", en: "Small Kindnesses" },
+  theme: {
+    id: "Ibadah yang kehilangan ruh. Tahukah engkau orang yang mendustakan agama (hari pembalasan)? Ia yang menghardik anak yatim dan tidak mendorong memberi makan orang miskin. Lalu celakalah orang yang shalat namun lalai dari shalatnya, yang berbuat riya', dan enggan memberikan bantuan kecil (al-mā‘ūn).",
+    en: "Worship that has lost its soul. Have you seen the one who denies the Recompense? He drives away the orphan and does not urge feeding the poor. And woe to those who pray yet are heedless of their prayer, who show off, and withhold small kindnesses (al-mā‘ūn)."
+  },
+  chunks: [
+    [1, 3, { id: "Pendusta agama: menghardik yatim, tidak mendorong memberi makan miskin", en: "The denier: drives away the orphan, does not urge feeding the poor" }],
+    [4, 7, { id: "Celaka orang yang lalai dari shalatnya, riya', enggan menolong", en: "Woe to those heedless of prayer, showing off, withholding help" }]
+  ],
+  lessons: {
+    id: [
+      "Keimanan pada hari pembalasan terlihat dari sikap kepada yang lemah — iman yang sejati melahirkan kepedulian.",
+      "Ayat 5 menyebut lalai <i>dari</i> shalat (<i>‘an ṣalātihim</i>), bukan lalai <i>di dalam</i> shalat — sebagian salaf menafsirkannya mengakhirkan shalat dari waktunya atau meremehkannya.",
+      "Shalat yang benar seharusnya melahirkan keikhlasan (bukan riya') dan kedermawanan, bahkan dalam hal-hal kecil."
+    ],
+    en: [
+      "Belief in the Recompense shows in how we treat the weak — true faith produces care.",
+      "Ayah 5 speaks of heedlessness <i>of</i> prayer (<i>‘an ṣalātihim</i>), not <i>within</i> prayer — some of the Salaf explained it as delaying prayer beyond its time or treating it lightly.",
+      "Real prayer should produce sincerity (not showing off) and generosity, even in small things."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1 <b>“a-ra'aitalladzī yukadzdzibu bid-dīn”</b> berpola sama dengan Al-‘Alaq ayat 9 <b>“a-ra'aitalladzī yanhā”</b>.",
+      "Ayat 5 dan 6 sama-sama dibuka <b>“alladzīna hum…”</b> — <i>‘an ṣalātihim sāhūn</i> / <i>yurā'ūn</i>.",
+      "Dua bagian: ayat 1–3 tentang kepedulian sosial, ayat 4–7 tentang shalat — dua sayap ibadah."
+    ],
+    en: [
+      "Ayah 1 <b>“a-ra'aytalladhī yukadhdhibu bid-dīn”</b> follows the same pattern as Al-'Alaq ayah 9 <b>“a-ra'aytalladhī yanhā”</b>.",
+      "Ayahs 5 and 6 both open <b>“alladhīna hum…”</b> — <i>‘an ṣalātihim sāhūn</i> / <i>yurā'ūn</i>.",
+      "Two parts: ayahs 1–3 on social care, ayahs 4–7 on prayer — the two wings of worship."
+    ]
+  },
+  riwayat: []
+},
+{
+  s: 108,
+  mean: { id: "Nikmat yang Berlimpah", en: "Abundance" },
+  theme: {
+    id: "Karunia yang melimpah dan balasan bagi pembenci. Allah memberi Nabi ﷺ Al-Kautsar — kebaikan yang melimpah, di antaranya sungai di surga. Maka shalatlah dan berkurbanlah hanya untuk Rabbmu. Sesungguhnya orang yang membencimu, dialah yang terputus.",
+    en: "Abundant grace and the fate of the hater. Allah gave the Prophet ﷺ al-Kawthar — abundant good, including a river in Paradise. So pray and sacrifice to your Lord alone. Surely the one who hates you is the one cut off."
+  },
+  chunks: [
+    [1, 3, { id: "Al-Kautsar, perintah shalat & berkurban, pembenci yang terputus", en: "Al-Kawthar, the command to pray & sacrifice, the hater cut off" }]
+  ],
+  lessons: {
+    id: [
+      "Surah terpendek dalam Al-Qur'an, namun memuat nikmat, perintah syukur, dan jaminan pembelaan Allah.",
+      "Syukur atas nikmat besar diwujudkan dengan ibadah: shalat dan kurban yang ikhlas untuk Allah.",
+      "Yang terputus sebenarnya adalah pembenci kebenaran — nama Nabi ﷺ terus disebut, sedangkan para pencelanya dilupakan."
+    ],
+    en: [
+      "The shortest surah in the Qur'an, yet it holds a favour, a command to give thanks, and Allah's promise of defence.",
+      "Gratitude for great favours is expressed through worship: prayer and sacrifice sincerely for Allah.",
+      "The one truly cut off is the hater of truth — the Prophet's ﷺ name continues to be mentioned, while his mockers are forgotten."
+    ]
+  },
+  tips: {
+    id: [
+      "Tiga ayat = tiga pesan: <b>nikmat</b> (a‘ṭainākal-kautsar) → <b>syukur</b> (fa-ṣalli … wanḥar) → <b>pembelaan</b> (inna syāni'aka huwal-abtar).",
+      "Ayat 1 dan 3 sama-sama dibuka <b>“inna”</b>, ayat 2 dengan <b>“fa”</b>.",
+      "Sangat baik sebagai surah pertama bagi anak-anak yang mulai menghafal."
+    ],
+    en: [
+      "Three ayahs = three messages: <b>favour</b> (a‘ṭaynākal-kawthar) → <b>gratitude</b> (fa-ṣalli … wanḥar) → <b>defence</b> (inna shāni'aka huwal-abtar).",
+      "Ayahs 1 and 3 both open with <b>“inna”</b>, ayah 2 with <b>“fa”</b>.",
+      "An excellent first surah for children starting to memorise."
+    ]
+  },
+  riwayat: [
+    { id: "Anas r.a.: Nabi ﷺ tersenyum lalu membaca surah ini dan bersabda bahwa Al-Kautsar adalah sungai yang dijanjikan Rabbnya kepadanya, yang padanya terdapat kebaikan yang banyak, dan telaga yang didatangi umatnya pada hari kiamat.", en: "Anas: the Prophet ﷺ smiled, recited this surah and said al-Kawthar is a river his Lord promised him, with abundant good, and a pool his ummah will come to on the Day of Resurrection.", ref: "HR. Muslim no. 400" }
+  ]
+},
+{
+  s: 109,
+  mean: { id: "Orang-orang Kafir", en: "The Disbelievers" },
+  theme: {
+    id: "Kejelasan dalam akidah. Katakanlah: wahai orang-orang kafir, aku tidak menyembah apa yang kalian sembah, dan kalian tidak menyembah apa yang aku sembah. Tidak ada kompromi dalam ibadah dan akidah — “untukmu agamamu, dan untukku agamaku” — sebuah pemisahan yang tegas namun tanpa paksaan.",
+    en: "Clarity in belief. Say: O disbelievers, I do not worship what you worship, nor do you worship what I worship. There is no compromise in worship and creed — “for you is your religion, and for me is mine” — a firm separation, yet without compulsion."
+  },
+  chunks: [
+    [1, 5, { id: "Penegasan: tidak menyembah apa yang mereka sembah", en: "Declaration: not worshipping what they worship" }],
+    [6, 6, { id: "Untukmu agamamu, untukku agamaku", en: "For you your religion, for me mine" }]
+  ],
+  lessons: {
+    id: [
+      "Toleransi dalam muamalah tidak sama dengan mencampuradukkan ibadah — akidah memiliki batas yang jelas.",
+      "Pengulangan dalam surah ini menegaskan keteguhan: tidak sekarang, tidak pula di masa depan.",
+      "Nabi ﷺ menggandengkan surah ini dengan Al-Ikhlash dalam beberapa shalat: satu menolak syirik, satu menetapkan tauhid."
+    ],
+    en: [
+      "Tolerance in dealings is not the same as mixing acts of worship — creed has clear limits.",
+      "The repetition in this surah stresses firmness: not now, nor in the future.",
+      "The Prophet ﷺ paired this surah with Al-Ikhlas in several prayers: one rejects shirk, the other affirms tawḥīd."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 3 dan 5 <b>sama persis</b>: “wa lā antum ‘ābidūna mā a‘bud”. Ayat 2 dan 4 mirip tetapi berbeda: <b>lā a‘budu mā ta‘budūn</b> vs <b>wa lā ana ‘ābidun mā ‘abadtum</b>.",
+      "Pola urutan: <b>aku – kalian – aku – kalian</b> (ayat 2–5) — gunakan sebagai pegangan urutan.",
+      "Ayat 6 menutup dengan simetris: <b>lakum dīnukum wa liya dīn</b>."
+    ],
+    en: [
+      "Ayahs 3 and 5 are <b>identical</b>: “wa lā antum ‘ābidūna mā a‘bud”. Ayahs 2 and 4 are similar but different: <b>lā a‘budu mā ta‘budūn</b> vs <b>wa lā ana ‘ābidun mā ‘abadtum</b>.",
+      "The order pattern: <b>I – you – I – you</b> (ayahs 2–5) — hold on to it for the sequence.",
+      "Ayah 6 closes symmetrically: <b>lakum dīnukum wa liya dīn</b>."
+    ]
+  },
+  riwayat: [
+    { id: "Nabi ﷺ membaca “Qul yā ayyuhal-kāfirūn” dan “Qul huwallāhu aḥad” dalam dua rakaat shalat sunnah Subuh.", en: "The Prophet ﷺ recited “Qul yā ayyuhal-kāfirūn” and “Qul huwallāhu aḥad” in the two sunnah rak‘ahs before Fajr.", ref: "HR. Muslim no. 726" },
+    { id: "Dalam hadits panjang tentang haji Nabi ﷺ, beliau membaca kedua surah ini dalam dua rakaat di belakang Maqam Ibrahim.", en: "In the long hadith on the Prophet's ﷺ Hajj, he recited these two surahs in the two rak‘ahs behind the Station of Ibrāhīm.", ref: "HR. Muslim no. 1218" }
+  ]
+},
+{
+  s: 110,
+  mean: { id: "Pertolongan", en: "Divine Help" },
+  theme: {
+    id: "Kemenangan dan sikap orang beriman. Apabila telah datang pertolongan Allah dan kemenangan, dan engkau melihat manusia masuk agama Allah berbondong-bondong, maka bertasbihlah dengan memuji Rabbmu dan mohonlah ampunan kepada-Nya. Sesungguhnya Dia Maha Penerima tobat. Ibnu Abbas r.a. memahaminya sebagai isyarat dekatnya ajal Nabi ﷺ — tugas telah sempurna.",
+    en: "Victory and how a believer meets it. When Allah's help and the conquest come, and you see people entering Allah's religion in crowds, glorify your Lord with praise and ask His forgiveness. He is ever accepting of repentance. Ibn ‘Abbās understood it as a sign that the Prophet's ﷺ term was near — the mission was complete."
+  },
+  chunks: [
+    [1, 2, { id: "Pertolongan Allah, kemenangan, manusia masuk Islam berbondong-bondong", en: "Allah's help, the conquest, people entering Islam in crowds" }],
+    [3, 3, { id: "Bertasbih, memuji, dan beristighfar", en: "Glorify, praise and seek forgiveness" }]
+  ],
+  lessons: {
+    id: [
+      "Respons yang benar atas keberhasilan bukan kebanggaan, melainkan tasbih, tahmid, dan istighfar.",
+      "Istighfar diperintahkan justru di puncak keberhasilan — tidak ada amal yang luput dari kekurangan.",
+      "Setiap tugas ada akhirnya: siapkan penutup terbaik untuk setiap amal dan untuk hidup ini."
+    ],
+    en: [
+      "The right response to success is not pride but glorification, praise and seeking forgiveness.",
+      "Seeking forgiveness is commanded precisely at the peak of success — no deed is free of shortcomings.",
+      "Every mission has an end: prepare the best ending for every deed and for this life."
+    ]
+  },
+  tips: {
+    id: [
+      "Kata <b>“Allāh”</b> disebut di ayat 1 dan 2: <b>naṣrullāh</b> dan <b>dīnillāh</b>.",
+      "Ayat 3 memuat tiga perintah berurutan: <b>sabbiḥ → bi-ḥamdi rabbik → wastaghfirh</b>, lalu alasan: <b>innahū kāna tawwābā</b>.",
+      "Amalkan bacaan rukuk/sujud “Subḥānakallāhumma rabbanā wa bi-ḥamdika, allāhummaghfir lī” — tafsir praktis dari surah ini."
+    ],
+    en: [
+      "The name <b>“Allāh”</b> occurs in ayahs 1 and 2: <b>naṣrullāh</b> and <b>dīnillāh</b>.",
+      "Ayah 3 holds three commands in order: <b>sabbiḥ → bi-ḥamdi rabbik → wastaghfirh</b>, then the reason: <b>innahū kāna tawwābā</b>.",
+      "Practise the rukū‘/sujūd words “Subḥānakallāhumma rabbanā wa bi-ḥamdika, allāhummaghfir lī” — the practical tafsīr of this surah."
+    ]
+  },
+  riwayat: [
+    { id: "Umar r.a. bertanya kepada para sahabat senior tentang surah ini; Ibnu Abbas r.a. menjawab bahwa ia adalah isyarat ajal Rasulullah ﷺ yang Allah beritahukan kepada beliau, dan Umar menyetujuinya.", en: "‘Umar asked senior Companions about this surah; Ibn ‘Abbās answered that it was a sign of the Messenger's ﷺ approaching end that Allah informed him of, and ‘Umar agreed.", ref: "HR. Al-Bukhari no. 4970" },
+    { id: "‘Aisyah r.a.: Nabi ﷺ sering mengucapkan dalam rukuk dan sujudnya “Subḥānakallāhumma rabbanā wa bi-ḥamdika, allāhummaghfir lī” — beliau mengamalkan (perintah) Al-Qur'an.", en: "‘Ā'ishah: the Prophet ﷺ often said in his rukū‘ and sujūd “Subḥānakallāhumma rabbanā wa bi-ḥamdika, allāhummaghfir lī”, acting on the Qur'an.", ref: "HR. Al-Bukhari no. 817; Muslim no. 484" }
+  ]
+},
+{
+  s: 111,
+  mean: { id: "Gejolak Api (Sabut)", en: "The Palm Fibre" },
+  theme: {
+    id: "Kebinasaan penentang dakwah, meski kerabat dekat. Binasalah kedua tangan Abu Lahab — paman Nabi ﷺ sendiri — dan sungguh ia binasa. Harta dan usahanya tidak berguna. Ia akan masuk api yang bergejolak, bersama istrinya pembawa kayu bakar, yang di lehernya ada tali dari sabut.",
+    en: "The ruin of the opponent of the message, even a close relative. Perish the hands of Abū Lahab — the Prophet's ﷺ own uncle — and perish he. His wealth and gains will not avail him. He will burn in a blazing Fire, along with his wife, the carrier of firewood, with a rope of palm fibre around her neck."
+  },
+  chunks: [
+    [1, 3, { id: "Kebinasaan Abu Lahab; harta tidak berguna; api yang bergejolak", en: "Abū Lahab's ruin; wealth avails nothing; the blazing Fire" }],
+    [4, 5, { id: "Istrinya pembawa kayu bakar, dengan tali dari sabut", en: "His wife, the carrier of firewood, with a rope of fibre" }]
+  ],
+  lessons: {
+    id: [
+      "Hubungan darah tidak menyelamatkan tanpa iman — yang menyelamatkan adalah amal dan ketundukan kepada Allah.",
+      "Surah ini termasuk tanda kebenaran Al-Qur'an: Abu Lahab hidup bertahun-tahun setelahnya namun tidak pernah beriman, sesuai pemberitaan ayat.",
+      "Menyakiti dan menyebarkan permusuhan terhadap dakwah (yang oleh sebagian mufassir dimaknai “membawa kayu bakar”) adalah dosa besar."
+    ],
+    en: [
+      "Kinship does not save without faith — what saves is deeds and submission to Allah.",
+      "This surah is among the signs of the Qur'an's truth: Abū Lahab lived for years after it yet never believed, just as it foretold.",
+      "Harming and spreading hostility against the message (which some exegetes see in “carrying firewood”) is a grave sin."
+    ]
+  },
+  tips: {
+    id: [
+      "Kata <b>“lahab”</b> muncul di ayat 1 (<i>abī lahab</i>) dan ayat 3 (<i>nāran dzāta lahab</i>) — nama dan balasannya bersesuaian.",
+      "Ayat 1 memuat <b>“tabbat … wa tabb”</b> — kata yang sama dua kali.",
+      "Akhiran ayat berima <b>“-ab”</b> (watabb, kasab, lahab, al-ḥaṭab, masad) — ikuti iramanya."
+    ],
+    en: [
+      "The word <b>“lahab”</b> appears in ayah 1 (<i>abī lahab</i>) and ayah 3 (<i>nāran dhāta lahab</i>) — his name matches his recompense.",
+      "Ayah 1 holds <b>“tabbat … wa tabb”</b> — the same word twice.",
+      "The ayah endings rhyme in <b>“-ab”</b> (watabb, kasab, lahab, al-ḥaṭab, masad) — follow the rhythm."
+    ]
+  },
+  riwayat: [
+    { id: "Ketika turun perintah memperingatkan kerabat terdekat, Nabi ﷺ naik ke bukit Shafa dan menyeru suku-suku Quraisy. Abu Lahab berkata: “Celaka engkau! Untuk inikah engkau mengumpulkan kami?” Maka turunlah surah ini.", en: "When the command came to warn his nearest kin, the Prophet ﷺ climbed aṣ-Ṣafā and called the clans of Quraysh. Abū Lahab said: “Ruin to you! Is this why you gathered us?” and this surah was revealed.", ref: "HR. Al-Bukhari no. 4971; Muslim no. 208" }
+  ]
+},
+{
+  s: 112,
+  mean: { id: "Memurnikan Keesaan Allah", en: "Sincerity (Pure Monotheism)" },
+  theme: {
+    id: "Inti tauhid. Katakanlah: Dialah Allah Yang Maha Esa; Allah tempat bergantung segala sesuatu; Dia tidak beranak dan tidak diperanakkan; dan tidak ada sesuatu pun yang setara dengan-Nya. Empat ayat yang memurnikan pengenalan kepada Allah dari segala bentuk penyerupaan.",
+    en: "The essence of tawḥīd. Say: He is Allah, the One; Allah, the Eternal Refuge; He neither begets nor is born; and there is none comparable to Him. Four ayahs that purify our knowledge of Allah from every likeness."
+  },
+  chunks: [
+    [1, 2, { id: "Allah Yang Maha Esa, tempat bergantung segala sesuatu", en: "Allah, the One, the Eternal Refuge" }],
+    [3, 4, { id: "Tidak beranak, tidak diperanakkan, tiada yang setara", en: "Neither begets nor is born; none is comparable" }]
+  ],
+  lessons: {
+    id: [
+      "Nabi ﷺ menyebut surah ini sebanding dengan sepertiga Al-Qur'an — karena memuat pokok tauhid.",
+      "<i>Aṣ-Ṣamad</i>: tempat bergantung segala makhluk dalam setiap kebutuhan — maka gantungkan harapan hanya kepada-Nya.",
+      "Mencintai surah ini karena kandungannya tentang sifat Allah adalah tanda cinta kepada Allah."
+    ],
+    en: [
+      "The Prophet ﷺ said this surah equals a third of the Qur'an — because it holds the foundations of tawḥīd.",
+      "<i>Aṣ-Ṣamad</i>: the One every creature turns to in every need — so hang your hopes on Him alone.",
+      "Loving this surah for what it says about Allah is a sign of loving Allah."
+    ]
+  },
+  tips: {
+    id: [
+      "Kata <b>“aḥad”</b> membuka (ayat 1) dan menutup surah (ayat 4) — bingkai tauhid.",
+      "Ayat 3 berpola negatif ganda: <b>lam yalid wa lam yūlad</b>; ayat 4 melanjutkan <b>wa lam yakun…</b> — tiga kali “lam”.",
+      "Mudah dihafal; yang perlu dijaga adalah tajwid: qalqalah pada <i>aḥad, ṣamad, yalid, yūlad</i>."
+    ],
+    en: [
+      "The word <b>“aḥad”</b> opens (ayah 1) and closes the surah (ayah 4) — a frame of tawḥīd.",
+      "Ayah 3 is a double negation: <b>lam yalid wa lam yūlad</b>; ayah 4 continues <b>wa lam yakun…</b> — “lam” three times.",
+      "Easy to memorise; what needs care is tajwīd: qalqalah on <i>aḥad, ṣamad, yalid, yūlad</i>."
+    ]
+  },
+  riwayat: [
+    { id: "“Demi Dzat yang jiwaku di tangan-Nya, sungguh ia (Qul huwallāhu aḥad) sebanding dengan sepertiga Al-Qur'an.”", en: "“By Him in whose hand is my soul, it (Qul huwallāhu aḥad) equals a third of the Qur'an.”", ref: "HR. Al-Bukhari no. 5013; Muslim no. 811" },
+    { id: "Seorang sahabat yang memimpin pasukan selalu menutup bacaannya dengan surah ini karena “ia adalah sifat Ar-Rahman, dan aku suka membacanya.” Nabi ﷺ bersabda: “Kabarkan kepadanya bahwa Allah mencintainya.”", en: "A Companion leading an expedition always ended his recitation with this surah because “it describes the Most Merciful and I love to recite it.” The Prophet ﷺ said: “Tell him that Allah loves him.”", ref: "HR. Al-Bukhari no. 7375; Muslim no. 813" }
+  ]
+},
+{
+  s: 113,
+  mean: { id: "Waktu Subuh", en: "The Daybreak" },
+  theme: {
+    id: "Berlindung dari kejahatan luar. Katakanlah: aku berlindung kepada Rabb yang menguasai subuh, dari kejahatan makhluk-Nya, dari kejahatan malam apabila telah gelap gulita, dari kejahatan penyihir yang meniup pada buhul-buhul, dan dari kejahatan pendengki apabila ia dengki.",
+    en: "Seeking refuge from outward evils. Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of darkness when it settles, from the evil of those who blow on knots, and from the evil of an envier when he envies."
+  },
+  chunks: [
+    [1, 2, { id: "Berlindung kepada Rabb subuh dari kejahatan makhluk-Nya", en: "Refuge in the Lord of daybreak from the evil of His creation" }],
+    [3, 5, { id: "Kejahatan malam, sihir, dan pendengki", en: "The evil of night, sorcery and the envier" }]
+  ],
+  lessons: {
+    id: [
+      "Kita berlindung kepada Rabb yang menyingkap gelap dengan subuh — Dia pula yang mampu menyingkap setiap kejahatan.",
+      "Kejahatan disebut dari yang umum (semua makhluk) ke yang khusus (malam, sihir, dengki).",
+      "Dengki merusak pelakunya dan bisa membahayakan orang lain — mintalah perlindungan darinya, dan jaga hati agar tidak menjadi pendengki."
+    ],
+    en: [
+      "We seek refuge in the Lord who lifts darkness with the dawn — He can lift every evil.",
+      "Evils are named from the general (all creation) to the particular (night, sorcery, envy).",
+      "Envy ruins the envier and can harm others — seek refuge from it, and guard your heart from becoming an envier."
+    ]
+  },
+  tips: {
+    id: [
+      "Ayat 1 <b>“qul a‘ūdzu bi-rabbil-falaq”</b> vs An-Nas ayat 1 <b>“qul a‘ūdzu bi-rabbin-nās”</b> — hanya kata terakhir yang berbeda.",
+      "Kata <b>“min syarri”</b> diulang 4 kali (ayat 2–5): hitung dengan jari — makhluk · malam · peniup buhul · pendengki.",
+      "Ayat 3 dan 5 sama-sama diakhiri pola <b>“idzā …”</b>: <i>idzā waqab</i> / <i>idzā ḥasad</i>."
+    ],
+    en: [
+      "Ayah 1 <b>“qul a‘ūdhu bi-rabbil-falaq”</b> vs An-Nas ayah 1 <b>“qul a‘ūdhu bi-rabbin-nās”</b> — only the last word differs.",
+      "<b>“min sharri”</b> is repeated 4 times (ayahs 2–5): count on your fingers — creation · night · blowers on knots · envier.",
+      "Ayahs 3 and 5 both end with an <b>“idhā …”</b> clause: <i>idhā waqab</i> / <i>idhā ḥasad</i>."
+    ]
+  },
+  riwayat: [
+    { id: "‘Uqbah bin ‘Amir r.a.: Nabi ﷺ bersabda, “Tidakkah engkau lihat ayat-ayat yang diturunkan malam ini, tidak pernah terlihat yang semisalnya: Qul a‘ūdzu bi-rabbil-falaq dan Qul a‘ūdzu bi-rabbin-nās.”", en: "‘Uqbah ibn ‘Āmir: the Prophet ﷺ said, “Have you not seen the verses revealed tonight, the like of which has never been seen: Qul a‘ūdhu bi-rabbil-falaq and Qul a‘ūdhu bi-rabbin-nās.”", ref: "HR. Muslim no. 814" },
+    { id: "‘Aisyah r.a.: setiap malam sebelum tidur Nabi ﷺ menghimpun kedua telapak tangannya, meniupnya, membaca Al-Ikhlash, Al-Falaq, dan An-Nas, lalu mengusapkan ke tubuhnya sebanyak tiga kali.", en: "‘Ā'ishah: every night before sleeping the Prophet ﷺ joined his palms, blew into them, recited Al-Ikhlas, Al-Falaq and An-Nas, then wiped them over his body three times.", ref: "HR. Al-Bukhari no. 5017" }
+  ]
+},
+{
+  s: 114,
+  mean: { id: "Manusia", en: "Mankind" },
+  theme: {
+    id: "Berlindung dari bisikan dalam diri. Katakanlah: aku berlindung kepada Rabb manusia, Raja manusia, Sembahan manusia — dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia. Tiga sifat Allah disebut untuk berlindung dari satu bahaya: was-was.",
+    en: "Seeking refuge from inner whispers. Say: I seek refuge in the Lord of mankind, the King of mankind, the God of mankind — from the evil of the retreating whisperer, who whispers into the breasts of mankind, from among jinn and mankind. Three attributes of Allah are invoked against one danger: the whisper."
+  },
+  chunks: [
+    [1, 3, { id: "Rabb manusia, Raja manusia, Sembahan manusia", en: "Lord of mankind, King of mankind, God of mankind" }],
+    [4, 6, { id: "Dari kejahatan pembisik yang bersembunyi — dari jin dan manusia", en: "From the evil of the retreating whisperer — of jinn and mankind" }]
+  ],
+  lessons: {
+    id: [
+      "Tiga sifat — <i>Rabb</i> (pemelihara), <i>Malik</i> (raja), <i>Ilāh</i> (sembahan) — mencakup tauhid rububiyah, mulkiyah, dan uluhiyah.",
+      "Al-Khannās: setan mundur ketika Allah diingat — dzikir adalah benteng dari bisikan.",
+      "Pembisik keburukan bisa dari jin maupun manusia — pilihlah teman dan tontonan dengan bijak."
+    ],
+    en: [
+      "The three attributes — <i>Rabb</i> (Lord), <i>Malik</i> (King), <i>Ilāh</i> (God) — cover His lordship, sovereignty and right to worship.",
+      "Al-Khannās: the devil retreats when Allah is remembered — remembrance is the fortress against whispers.",
+      "Whisperers of evil can be jinn or humans — choose your company and what you watch wisely."
+    ]
+  },
+  tips: {
+    id: [
+      "Kata <b>“an-nās”</b> mengakhiri setiap ayat 1–3 dan 5–6 — lima kali; hanya ayat 4 yang berakhiran <b>al-khannās</b>.",
+      "Urutan sifat ayat 1–3: <b>rabb → malik → ilāh</b> (pemelihara → raja → sembahan).",
+      "Hafalkan Al-Falaq dan An-Nas berpasangan (<i>al-mu‘awwidzatain</i>), dan amalkan dalam dzikir pagi-petang dan sebelum tidur."
+    ],
+    en: [
+      "The word <b>“an-nās”</b> ends ayahs 1–3 and 5–6 — five times; only ayah 4 ends with <b>al-khannās</b>.",
+      "The order of attributes in ayahs 1–3: <b>rabb → malik → ilāh</b> (Lord → King → God).",
+      "Memorise Al-Falaq and An-Nas as a pair (<i>al-mu‘awwidhatayn</i>), and use them in morning–evening remembrance and before sleep."
+    ]
+  },
+  riwayat: [
+    { id: "‘Uqbah bin ‘Amir r.a.: Rasulullah ﷺ memerintahkanku membaca al-mu‘awwidzat (surah-surah perlindungan) setiap selesai shalat.", en: "‘Uqbah ibn ‘Āmir: the Messenger of Allah ﷺ commanded me to recite the mu‘awwidhāt (the surahs of refuge) after every prayer.", ref: "HR. Abu Dawud no. 1523; An-Nasa'i no. 1336" },
+    { id: "Hadits ‘Uqbah tentang turunnya Al-Falaq dan An-Nas (lihat Al-Falaq).", en: "The hadith of ‘Uqbah on the revelation of Al-Falaq and An-Nas (see Al-Falaq).", ref: "HR. Muslim no. 814" }
+  ]
+}
+];
+
+/* More similar-verse groups from Al-Qadr – An-Nas */
+const MUTASYABIHAT_2 = [
+  { refs: ["97:2", "101:3", "104:5", "101:10"], id: "“Wa mā adrāka mā…”: <b>lailatul-qadr</b> (Al-Qadr) · <b>al-qāri‘ah</b> (Al-Qari‘ah) · <b>al-ḥuṭamah</b> (Al-Humazah) · <b>hiyah</b> (Al-Qari‘ah 10).", en: "“Wa mā adrāka mā…”: <b>laylatul-qadr</b> (Al-Qadr) · <b>al-qāri‘ah</b> (Al-Qari'ah) · <b>al-ḥuṭamah</b> (Al-Humazah) · <b>hiyah</b> (Al-Qari'ah 10)." },
+  { refs: ["102:3", "102:4", "78:4", "78:5"], id: "“Kallā … ta‘lamūn”: <b>saufa ta‘lamūn</b> (At-Takatsur) vs <b>saya‘lamūn</b> (An-Naba').", en: "“Kallā … ta‘lamūn”: <b>sawfa ta‘lamūn</b> (At-Takathur) vs <b>saya‘lamūn</b> (An-Naba)." },
+  { refs: ["109:3", "109:5"], id: "Sama persis, dalam satu surah (Al-Kafirun).", en: "Identical, within one surah (Al-Kafirun)." },
+  { refs: ["113:1", "114:1"], id: "“Qul a‘ūdzu bi-rabbi…”: <b>al-falaq</b> vs <b>an-nās</b>.", en: "“Qul a‘ūdhu bi-rabbi…”: <b>al-falaq</b> vs <b>an-nās</b>." },
+  { refs: ["105:1", "89:6"], id: "“Alam tara kaifa fa‘ala rabbuka bi…”: <b>aṣḥābil-fīl</b> (Al-Fil) vs <b>‘ād</b> (Al-Fajr).", en: "“Alam tara kaifa fa‘ala rabbuka bi…”: <b>aṣḥābil-fīl</b> (Al-Fil) vs <b>‘ād</b> (Al-Fajr)." },
+  { refs: ["107:1", "96:9"], id: "“A-ra'aitalladzī…”: <b>yukadzdzibu bid-dīn</b> (Al-Ma‘un) vs <b>yanhā</b> (Al-‘Alaq).", en: "“A-ra'aytalladhī…”: <b>yukadhdhibu bid-dīn</b> (Al-Ma'un) vs <b>yanhā</b> (Al-'Alaq)." },
+  { refs: ["98:6", "98:7"], id: "<b>syarrul-bariyyah</b> vs <b>khairul-bariyyah</b> — pasangan berlawanan dalam Al-Bayyinah.", en: "<b>sharrul-bariyyah</b> vs <b>khairul-bariyyah</b> — opposites in Al-Bayyinah." },
+  { refs: ["99:7", "99:8", "101:6", "101:8"], id: "Pasangan kebaikan/keburukan: <b>fa-man … wa man</b> (Az-Zalzalah) dan <b>fa-ammā … wa ammā</b> (Al-Qari‘ah).", en: "Good/evil pairs: <b>fa-man … wa man</b> (Az-Zalzalah) and <b>fa-ammā … wa ammā</b> (Al-Qari'ah)." }
+];
+
 (function () {
     SURAHS.sort((x, y) => x.s - y.s);
     /* Other well-known names / spellings, for search only */
     const ALT_NAMES = { 1: 'Al-Fatiha Ummul Kitab', 9: "Bara'ah Baraah At-Tawbah", 17: 'Bani Israil Bani Isra\'il', 18: 'Al-Kahfi Kahfi', 36: 'Yaasiin Ya Sin Yasiin', 40: "Al-Mu'min", 41: 'Ha Mim Sajdah', 55: 'Arrahman', 67: 'Tabarak', 76: 'Ad-Dahr', 78: "'Amma Amma yatasaalun", 87: 'Sabbihisma', 94: 'Alam Nasyrah Asy-Syarh', 106: "Li ilafi", 111: 'Tabbat Al-Masad', 112: 'Qul Huwallahu Ahad' };
-    const NOTES = {}; SURAHS.forEach(S => NOTES[S.s] = S);          // detailed notes (Talaqi Asasi 2)
+    const TALAQI = {}; SURAHS.forEach(S => TALAQI[S.s] = S);        // Talaqi Asasi 2 material (class no., recording)
+    const NOTES = {}; SURAHS.concat(EXTRA_NOTES).forEach(S => NOTES[S.s] = S);   // every surah with detailed notes
+    const ALL_MUTA = MUTASYABIHAT.concat(MUTASYABIHAT_2);
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const arNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
     const store = { get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}}, set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}} };
@@ -1962,7 +2691,11 @@ const METHOD = {
         84: ["Al-Insyiqaq", "Al-Inshiqaq"], 83: ["Al-Muthaffifin", "Al-Mutaffifin"], 82: ["Al-Infithar", "Al-Infitar"], 81: ["At-Takwir"],
         80: ["‘Abasa", "'Abasa"], 79: ["An-Nazi‘at", "An-Nazi'at"], 78: ["An-Naba'", "An-Naba"],
         69: ["Al-Haqqah"], 20: ["Thaha", "Taha"], 103: ["Al-‘Ashr", "Al-'Asr"], 76: ["Al-Insan"],
-        11: ["Hud"], 56: ["Al-Waqi'ah"], 77: ["Al-Mursalat"]
+        11: ["Hud"], 56: ["Al-Waqi'ah"], 77: ["Al-Mursalat"],
+        97: ["Al-Qadr"], 98: ["Al-Bayyinah"], 99: ["Az-Zalzalah"], 100: ["Al-‘Adiyat", "Al-'Adiyat"], 101: ["Al-Qari‘ah", "Al-Qari'ah"],
+        102: ["At-Takatsur", "At-Takathur"], 104: ["Al-Humazah"], 105: ["Al-Fil"], 106: ["Quraisy", "Quraysh"], 107: ["Al-Ma‘un", "Al-Ma'un"],
+        108: ["Al-Kautsar", "Al-Kawthar"], 109: ["Al-Kafirun"], 110: ["An-Nashr", "An-Nasr"], 111: ["Al-Lahab", "Al-Masad"],
+        112: ["Al-Ikhlash", "Al-Ikhlas"], 113: ["Al-Falaq"], 114: ["An-Nas"]
     };
     const NAME_TO_S = {}; Object.entries(ALIASES).forEach(([s, l]) => l.forEach(n => NAME_TO_S[n] = +s));
     const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -2055,7 +2788,7 @@ const METHOD = {
         let toc = '', body = '';
         toc += `<div class="toc-group-label">${M.groupGuide}</div><ul class="toc-list">
             <li><a class="toc-link" data-target="metode" data-title="${esc(M.methodTitle)}"><span class="toc-label-text">${esc(M.methodTitle)}</span><span class="toc-ref"><i class="fas fa-route"></i></span></a></li>
-            <li><a class="toc-link" data-target="mutasyabihat" data-title="${esc(M.mutaTitle)}"><span class="toc-label-text">${esc(M.mutaTitle)}</span><span class="toc-ref">${MUTASYABIHAT.length}</span></a></li>
+            <li><a class="toc-link" data-target="mutasyabihat" data-title="${esc(M.mutaTitle)}"><span class="toc-label-text">${esc(M.mutaTitle)}</span><span class="toc-ref">${ALL_MUTA.length}</span></a></li>
             <li><a class="toc-link" data-target="rekaman" data-title="${esc(M.recTitle)} youtube video talaqi"><span class="toc-label-text">${esc(M.recTitle)}</span><span class="toc-ref"><i class="fab fa-youtube"></i> 18</span></a></li>
             <li><a class="toc-link" data-target="progres" data-title="${esc(M.progTitle)}"><span class="toc-label-text">${esc(M.progTitle)}</span><span class="toc-ref"><i class="fas fa-list-check"></i></span></a></li>
             <li><a class="toc-link" data-target="about" data-title="${esc(ABOUT[lang].title)}"><span class="toc-label-text">${esc(ABOUT[lang].title)}</span><span class="toc-ref"></span></a></li>
@@ -2064,7 +2797,7 @@ const METHOD = {
             toc += `<li><a class="toc-link" data-target="juz-${J.j}" data-title="juz ${J.j} ${esc(sName(f[0], lang))}"><span class="toc-label-text">${M.juzWord} ${J.j} — ${esc(sName(f[0], lang))} ${f[1]} … ${esc(sName(l[0], lang))} ${l[2]}</span><span class="toc-ref">${M.pageWord} ${J.p1}–${J.p2}</span></a></li>`; });
         toc += `</ul><div class="toc-group-label">${M.groupAll}</div><ul class="toc-list">`;
         for (let s = 1; s <= 114; s++) {
-            toc += `<li><a class="toc-link" data-target="s-${s}" data-title="${esc(INFO[s].id + ' ' + INFO[s].en + ' ' + sMean(s, lang) + ' ' + s + ' ' + (ALT_NAMES[s] || '') + ' ' + INFO[s].plain)}"><span class="toc-label-text">${s}. ${esc(sName(s, lang))} — ${esc(sMean(s, lang))}${NOTES[s] ? ' ⭐' : ''}</span><span class="toc-ref">${M.juzWord} ${[...new Set(partsOf(s).map(g => g.j))].join('–')} · ${M.pageWord} ${INFO[s].page}</span></a></li>`;
+            toc += `<li><a class="toc-link" data-target="s-${s}" data-title="${esc(INFO[s].id + ' ' + INFO[s].en + ' ' + sMean(s, lang) + ' ' + s + ' ' + (ALT_NAMES[s] || '') + ' ' + INFO[s].plain)}"><span class="toc-label-text">${s}. ${esc(sName(s, lang))} — ${esc(sMean(s, lang))}${TALAQI[s] ? ' ⭐' : NOTES[s] ? ' 📝' : ''}</span><span class="toc-ref">${M.juzWord} ${[...new Set(partsOf(s).map(g => g.j))].join('–')} · ${M.pageWord} ${INFO[s].page}</span></a></li>`;
         }
         toc += `</ul>`;
 
@@ -2075,8 +2808,8 @@ const METHOD = {
         body += `<div class="sec-h"><i class="fas fa-calendar-week"></i> ${M.planH}</div><table class="key-table plan-table"><tr><th>${M.dayCol}</th><th>${M.doCol}</th></tr>` + METHOD.plan[lang].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('') + `</table>`;
         body += `<div class="sec-h"><i class="fas fa-flask"></i> ${M.toolsH}</div><ul class="pt-list">${M.toolsList.map(x => `<li>${x}</li>`).join('')}</ul>`;
         body += `<div class="sec-h"><i class="fas fa-scroll"></i> ${M.hadithH}</div>` + METHOD.hadith.map(r => `<div class="answer-box">${esc(r[lang])}<div class="ref-line"><i class="fas fa-book"></i> ${esc(r.ref)}</div></div>`).join('') + popClose;
-        body += launchCard('mutasyabihat', M.mutaTitle, 'fa-code-compare', `${MUTASYABIHAT.length} ${M.mutaInfo}`, M) + popShell('mutasyabihat', M.mutaTitle, M);
-        body += `<div class="note-box">${M.mutaIntro}</div>` + MUTASYABIHAT.map(m => mutaHtml(m, lang)).join('') + popClose;
+        body += launchCard('mutasyabihat', M.mutaTitle, 'fa-code-compare', `${ALL_MUTA.length} ${M.mutaInfo}`, M) + popShell('mutasyabihat', M.mutaTitle, M);
+        body += `<div class="note-box">${M.mutaIntro}</div>` + ALL_MUTA.map(m => mutaHtml(m, lang)).join('') + popClose;
         body += launchCard('rekaman', M.recTitle, 'fa-circle-play', M.recInfo, M) + popShell('rekaman', M.recTitle, M);
         body += `<div class="note-box">${M.recIntro}</div><ol class="rec-list">` + SURAHS.map(S => `<li value="${S.s}"><b>${qLink(S.s, 0, 0, lang, esc(sName(S.s, lang)))}</b> <span class="ar-title">${INFO[S.s].ar}</span><br>${ytLine(S, M, lang)} <a class="used-in-link" data-jump="s-${S.s}">${M.openWord} →</a></li>`).join('') + `</ol>` + popClose;
         body += `<div id="progres" class="dhikr-card prog-card"><div class="theme-title"><i class="fas fa-list-check"></i> ${M.progTitle}</div><div class="prog-sum" data-prog-sum></div><div class="small">${M.progInfo}</div><div class="prog-legend">${['t','h','l'].map(k=>`<span><b>${M.prog[k][0]}</b> = ${M.prog[k][1]}</span>`).join(' · ')}</div></div>`;
@@ -2095,10 +2828,10 @@ const METHOD = {
                     <i class="fas fa-chevron-down juz-chev"></i>
                 </button><div class="juz-body" hidden>`;
             J.segs.forEach(([s, a1, a2]) => {
-                const g = segOf(s, a1), N = NOTES[s];
-                body += `<div class="dhikr-card seg-card${N ? ' is-talaqi' : ''}" id="seg-${g.key.replace(':', '-')}" data-seg="${g.key}">
-                    <div class="theme-title">${s}. ${esc(sName(s, lang))} <span class="ar-title">${INFO[s].ar}</span>${N ? ` <span class="talaqi-tag">⭐ ${M.talaqiBadge}</span>` : ''}</div>
-                    <div class="small"><span>${segLabel(g, M)} · ${M.pageWord} ${VPAGE(s, a1)} · ${esc(sMean(s, lang))}</span> ${progressBoxes(g.key, M)}${N ? `<span class="yt-line">${ytLine(N, M, lang)}</span>` : ''}</div>
+                const g = segOf(s, a1), T = TALAQI[s], N = NOTES[s];
+                body += `<div class="dhikr-card seg-card${T ? ' is-talaqi' : ''}${N ? ' has-notes' : ''}" id="seg-${g.key.replace(':', '-')}" data-seg="${g.key}">
+                    <div class="theme-title">${s}. ${esc(sName(s, lang))} <span class="ar-title">${INFO[s].ar}</span>${T ? ` <span class="talaqi-tag">⭐ ${M.talaqiBadge}</span>` : ''}${N && !T ? ` <span class="notes-tag">📝 ${M.notesBadge}</span>` : ''}</div>
+                    <div class="small"><span>${segLabel(g, M)} · ${M.pageWord} ${VPAGE(s, a1)} · ${esc(sMean(s, lang))}</span> ${progressBoxes(g.key, M)}${T ? `<span class="yt-line">${ytLine(T, M, lang)}</span>` : ''}</div>
                     <button type="button" class="ans-btn" data-open-seg="${g.key}"><i class="fas fa-up-right-from-square"></i> ${M.openWord}</button></div>`;
             });
             body += `</div></section>`;
@@ -2128,7 +2861,7 @@ const METHOD = {
             <span class="quality-badge">${segLabel(g, M)}</span>
             ${pageLink(VPAGE(g.s, g.a1), lang, `<span class="quality-badge page-badge"><i class="fas fa-book-open"></i> ${M.pageBadge} ${VPAGE(g.s, g.a1)}</span>`)}
             <span class="quality-badge">${M.revOrder}: ${I.order}</span>
-            ${N ? `<span class="quality-badge">⭐ ${M.talaqiNo} ${N.no}</span>` : ''}
+            ${TALAQI[g.s] ? `<span class="quality-badge">⭐ ${M.talaqiNo} ${TALAQI[g.s].no}</span>` : ''}
             <span class="quality-badge">“${esc(sMean(g.s, lang))}”</span></div>`;
         const nav = [];
         if (parts.length > 1) {
@@ -2140,7 +2873,7 @@ const METHOD = {
         return h + `<div class="seg-nav">${nav.join('')}</div>`;
     }
     function notesHtml(S, lang, M) {
-        let h = S.yt
+        let h = !TALAQI[S.s] ? `<div class="small mushaf-line">${qLink(S.s, 0, 0, lang, M.openMushaf)}</div>` : S.yt
             ? `<div class="media-card watch-card"><h3><i class="fab fa-youtube"></i> ${M.talaqqiVideo}</h3><p class="watch-line"><a href="${S.link}" data-viewer-title="Talaqi — ${esc(sName(S.s, lang))}">▶ ${M.watch} ${esc(sName(S.s, lang))}</a></p><div class="small"><a href="${S.link}" target="_blank" rel="noopener" data-no-popup>${M.openYT}</a> <span class="yt-url">${esc(S.link)}</span> · ${qLink(S.s, 0, 0, lang, M.openMushaf)}</div></div>`
             : `<div class="media-card watch-card"><h3><i class="fab fa-youtube"></i> ${M.talaqqiVideo}</h3><div class="media-missing">${M.noVideo}</div><div class="small">${qLink(S.s, 0, 0, lang, M.openMushaf)}</div></div>`;
         h += `<div class="sec-h"><i class="fas fa-compass"></i> ${M.themeH}</div><div class="theme-box">${linkify(S.theme[lang], lang, S.s)}</div>`;
@@ -2269,7 +3002,7 @@ const METHOD = {
         document.querySelectorAll('[data-prog-sum]').forEach(el => {
             const M = el.closest('#english-content') ? PAGE_META.en : PAGE_META.id;
             const juzDone = JUZ.filter(J => SEGS.filter(g => g.j === J.j).every(g => (progress[g.key] || {}).h)).length;
-            const tal = SEGS.filter(g => NOTES[g.s]);
+            const tal = SEGS.filter(g => TALAQI[g.s]);
             el.innerHTML = `<span class="prog-pill">${M.progAll}: ${M.prog.h[0]} ${ayahsDone}/6236 ${M.ayahWord} · ${juzDone}/30 ${M.juzWord}</span> `
                 + `<span class="prog-pill">⭐ Talaqi: ${['t','h','l'].map(k => `${M.prog[k][0]} ${count(tal, k)}/${tal.length}`).join(' · ')}</span>`;
         });
