@@ -906,7 +906,7 @@ const PAGE_META = {
         toolsH: "Tools in every surah pop-up",
         toolsList: [
             "<b>Ayah group map</b> — tap a range to jump to it; tap <i class=\"fas fa-repeat\"></i> to play that group with repetition.",
-            "<b>Audio repetition</b> — choose 1×, 3×, 5× or 10× and play a single ayah (<i class=\"fas fa-play\"></i>), a group, or the whole surah (Shaykh Maḥmūd Khalīl al-Ḥuṣarī).",
+            "<b>Audio repetition</b> — choose 1×, 3×, 5× or 10× and a speed (0.5×–1.5×), then play a single ayah (<i class=\"fas fa-play\"></i>), a group, or the whole surah (Shaykh Mishary Rashid Alafasy).",
             "<b>Test memorisation</b> — hides each ayah except its first word; recite from memory, then tap the ayah to check.",
             "<b>Hide translation</b> — to focus on the Arabic once the meaning is understood.",
             "<b>Progress</b> — tick Talaqi / Hafal / Lancar; it is saved in this browser only."
@@ -923,7 +923,7 @@ const PAGE_META = {
         themeH: "Main theme", mapH: "Ayah group map (memorise group by group)", lessonsH: "Lessons & tadabbur", tipsH: "Memorisation tips & similar verses", riwayatH: "Related narrations", textH: "Full text for memorisation",
         playGroup: "Play this group with repetition",
         testOn: "Test memorisation", testOff: "End test", hideTr: "Hide translation", showTr: "Show translation",
-        repeatLbl: "Repeat", playAll: "Play whole surah", stop: "Stop",
+        repeatLbl: "Repeat", speedLbl: "Speed", playAll: "Play whole surah", stop: "Stop",
         testHint: "Test mode: only the first word of each ayah is shown. Recite the ayah from memory, then tap it to check.",
         myProgress: "My progress",
         credit: "Arabic: Uthmani muṣḥaf (QuranEnc). Translation: Saheeh International. Transliteration (Tanzil) is only an aid — learn the correct reading from talaqqī.",
@@ -941,7 +941,7 @@ const PAGE_META = {
         toolsH: "Alat bantu di setiap pop-up surah",
         toolsList: [
             "<b>Peta kelompok ayat</b> — ketuk rentang ayat untuk melompat; ketuk <i class=\"fas fa-repeat\"></i> untuk memutar kelompok itu berulang-ulang.",
-            "<b>Audio berulang</b> — pilih 1×, 3×, 5×, atau 10×, lalu putar satu ayat (<i class=\"fas fa-play\"></i>), satu kelompok, atau seluruh surah (Syaikh Mahmud Khalil Al-Husari).",
+            "<b>Audio berulang</b> — pilih 1×, 3×, 5×, atau 10× dan kecepatan (0,5×–1,5×), lalu putar satu ayat (<i class=\"fas fa-play\"></i>), satu kelompok, atau seluruh surah (Syaikh Misyari Rasyid Al-Afasy).",
             "<b>Uji hafalan</b> — menyembunyikan setiap ayat kecuali kata pertamanya; baca dari ingatan, lalu ketuk ayat untuk mengecek.",
             "<b>Sembunyikan terjemah</b> — untuk fokus pada teks Arab setelah maknanya dipahami.",
             "<b>Progres</b> — centang Talaqi / Hafal / Lancar; tersimpan di browser ini saja."
@@ -958,7 +958,7 @@ const PAGE_META = {
         themeH: "Tema utama", mapH: "Peta kelompok ayat (hafalkan per kelompok)", lessonsH: "Pelajaran & tadabbur", tipsH: "Tips menghafal & ayat mirip", riwayatH: "Riwayat terkait", textH: "Teks lengkap untuk menghafal",
         playGroup: "Putar kelompok ini berulang",
         testOn: "Uji hafalan", testOff: "Selesai uji", hideTr: "Sembunyikan terjemah", showTr: "Tampilkan terjemah",
-        repeatLbl: "Ulangi", playAll: "Putar seluruh surah", stop: "Berhenti",
+        repeatLbl: "Ulangi", speedLbl: "Kecepatan", playAll: "Putar seluruh surah", stop: "Berhenti",
         testHint: "Mode uji: hanya kata pertama setiap ayat yang tampil. Baca ayat dari ingatan, lalu ketuk ayat untuk mengecek.",
         myProgress: "Progres saya",
         credit: "Teks Arab: Mushaf Utsmani (QuranEnc). Terjemah: Kementerian Agama RI. Transliterasi (Tanzil) hanya alat bantu — pelajari bacaan yang benar melalui talaqqi.",
@@ -7716,7 +7716,9 @@ const MUTASYABIHAT_31 = [
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const arNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
     const store = { get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}}, set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}} };
-    const AUDIO_BASE = 'https://everyayah.com/data/Husary_128kbps/';
+    const AUDIO_BASE = 'https://everyayah.com/data/Alafasy_128kbps/';
+    const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
+    const speedNow = () => { let v = 1; try { v = parseFloat(localStorage.getItem('ti_speed')); } catch (e) {} return SPEEDS.includes(v) ? v : 1; };
     const pad3 = n => String(n).padStart(3, '0');
     const L = () => isEn() ? 'en' : 'id';
     const MNOW = () => PAGE_META[L()];
@@ -7978,6 +7980,7 @@ const MUTASYABIHAT_31 = [
                 <button type="button" class="tool-btn" data-test><i class="fas fa-eye-slash"></i> ${M.testOn}</button>
                 <button type="button" class="tool-btn" data-hide-tr><i class="fas fa-language"></i> ${M.hideTr}</button>
                 <label class="tool-sel">${M.repeatLbl} <select data-rep><option>1</option><option selected>3</option><option>5</option><option>10</option></select>×</label>
+                <label class="tool-sel">${M.speedLbl} <select data-speed>${SPEEDS.map(v => `<option value="${v}"${v === speedNow() ? ' selected' : ''}>${v}</option>`).join('')}</select>×</label>
                 <button type="button" class="tool-btn" data-play-range="${g.s}:${g.a1}-${g.a2}"><i class="fas fa-play"></i> ${g.whole ? M.playAll : M.playPart}</button>
                 <button type="button" class="tool-btn" data-stop><i class="fas fa-stop"></i> ${M.stop}</button>
               </div>
@@ -8184,6 +8187,12 @@ const MUTASYABIHAT_31 = [
 
     /* ---------- Study tools: audio repetition, self-test, hide translation ---------- */
     const audio = new Audio(); audio.preload = 'none';
+    // Playback speed — shared by all Taman Ilmu pages (localStorage ti_speed), kept until changed
+    function applySpeed(v) { v = SPEEDS.includes(v) ? v : 1; audio.defaultPlaybackRate = v; audio.playbackRate = v;
+        try { localStorage.setItem('ti_speed', String(v)); } catch (e) {}
+        document.querySelectorAll('select[data-speed]').forEach(x => { x.value = String(v); }); }
+    audio.defaultPlaybackRate = audio.playbackRate = speedNow();
+    document.addEventListener('change', e => { const sel = e.target.closest && e.target.closest('select[data-speed]'); if (sel) applySpeed(parseFloat(sel.value)); });
     let queue = [], qi = 0, repLeft = 0, curRep = 1, playingEl = null;
     function markPlaying(el) { if (playingEl) playingEl.classList.remove('playing'); playingEl = el; if (el) { el.classList.add('playing'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     function stopAudio() { audio.pause(); queue = []; markPlaying(null); }
@@ -8191,7 +8200,7 @@ const MUTASYABIHAT_31 = [
     function playItem() {
         if (qi >= queue.length) return markPlaying(null);
         const [s, a] = queue[qi];
-        audio.src = `${AUDIO_BASE}${pad3(s)}${pad3(a)}.mp3`;
+        audio.src = `${AUDIO_BASE}${pad3(s)}${pad3(a)}.mp3`; audio.playbackRate = speedNow();
         markPlaying(document.querySelector(`.quiz-pop.open #a-${s}-${a}`));
         audio.play().catch(audioError);
     }
