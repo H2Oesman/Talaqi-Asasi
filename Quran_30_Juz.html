@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Al-Qur'an 30 Juz — Belajar & Menghafal · Talaqi Asasi 2</title>
+    <title>Al-Qur'an 30 Juz — Belajar &amp; Menghafal · Talaqi Asasi 2</title>
     <meta name="description" content="Al-Qur'an 30 juz: 114 surah dikelompokkan per juz seperti Mushaf Madinah — teks Utsmani, terjemah Kemenag &amp; English, nomor halaman mushaf, audio berulang, mode uji hafalan, catatan tadabbur &amp; tips menghafal, beserta materi Talaqi Asasi 2." />
     <meta property="og:title" content="📖 Al-Qur'an 30 Juz — Belajar &amp; Menghafal" />
     <meta property="og:description" content="114 surah dalam 30 juz: teks Utsmani, terjemah, halaman mushaf, audio berulang, uji hafalan, serta catatan tadabbur &amp; tips menghafal. Bahasa Indonesia &amp; English." />
@@ -822,6 +822,16 @@
         @media (max-width: 700px) { .juz-meta { display: none; } .seg-card { grid-template-columns: 1fr; } .seg-card .ans-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 4px; } }
 
     </style>
+<style id="ti-css">
+.ti-back{text-align:center;margin:10px 0 14px;font-family:inherit}
+.ti-back a{display:inline-block;padding:6px 16px;border:1.5px solid currentColor;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;line-height:1.4}
+.ti-back a:hover{opacity:.8}
+.ti-back.ti-bottom{margin:18px 0 8px}
+.container .ti-top{text-align:left;margin:2px 0 12px}
+@media (max-width:480px){.container .ti-top a{font-size:13px;padding:5px 12px}.container .ti-top .ti-x{display:none}}
+.container:has(#english-content.hidden) .ti-en,.container:has(#indonesian-content.hidden) .ti-id{display:none}
+@media print{.ti-back{display:none}}
+</style>
 </head>
 <body>
     <div id="languageToggle" class="language-toggle"><i class="fas fa-flag"></i> 🇬🇧 English</div>
@@ -833,10 +843,12 @@
     <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Go to bottom" title="Ke paling bawah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
     <div class="container">
+        <p class="ti-back ti-top"><a href="https://h2oesman.github.io/Taman_Ilmu/"><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
         <div class="bismillah">﷽</div>
         <div id="english-content" class="hidden"></div>
         <div id="indonesian-content"></div>
         <footer id="siteFooter"></footer>
+        <p class="ti-back ti-bottom"><a href="https://h2oesman.github.io/Taman_Ilmu/"><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
     </div>
 
     <div class="about-overlay" id="aboutOverlay" hidden>
