@@ -805,6 +805,21 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
         .juz-done { color: #16a34a; font-weight: 700; }
         .juz-chev { transition: transform .2s; color: var(--link-color); }
         .juz-block.open .juz-chev { transform: rotate(180deg); }
+        .juz-pager { margin: 4px 0 10px; scroll-margin-top: 10px; }
+        .juz-pager.bottom { margin: 14px 0 10px; padding-top: 12px; border-top: 1px solid var(--verse-border); }
+        .juz-pager:empty { display: none; }
+        .pg-info { text-align: center; font-size: .85rem; opacity: .8; margin-bottom: 6px; }
+        .pg-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+        .pg-row .tool-btn[disabled] { opacity: .35; cursor: default; }
+        .pg-sel { font: inherit; font-size: .9rem; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--verse-border); background: var(--container-bg); color: var(--text-color); cursor: pointer; }
+        .pg-nums { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 8px; }
+        .pg-num { min-width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--verse-border); background: var(--container-bg); color: var(--text-color); font: inherit; font-size: .85rem; cursor: pointer; padding: 0 6px; }
+        .pg-num.on { background: var(--arabic-color); border-color: var(--arabic-color); color: #fff; font-weight: 700; }
+        @media (max-width: 600px) { .pg-nums { display: none; } }
+        body.juz-paged [data-expand] { display: none; }
+        body.juz-paged .juz-chev { visibility: hidden; }
+        body.juz-paged .juz-head { cursor: default; }
+        @media print { .juz-pager { display: none !important; } }
         .juz-body { padding: 4px 10px 8px; }
         .seg-card { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 8px 14px !important; margin: 8px 0 !important; border-radius: 14px !important; }
         .seg-card[hidden] { display: none; }
@@ -7873,7 +7888,7 @@ const MUTASYABIHAT_31 = [
         // 30 juz
         body += `<div class="section-title"><i class="fas fa-book-quran"></i> ${M.groupJuz}</div>
             <div class="filter-bar"><button type="button" class="tool-btn on" data-filter="all">${M.filterAll}</button><button type="button" class="tool-btn" data-filter="talaqi">⭐ ${M.filterTalaqi}</button>
-            <span class="flex-gap"></span><button type="button" class="tool-btn" data-expand="1">${M.expandAll}</button><button type="button" class="tool-btn" data-expand="0">${M.collapseAll}</button></div>`;
+            <span class="flex-gap"></span><button type="button" class="tool-btn" data-expand="1">${M.expandAll}</button><button type="button" class="tool-btn" data-expand="0">${M.collapseAll}</button></div><div class="juz-pager" data-pager="top"></div>`;
         JUZ.forEach(J => {
             const f = J.segs[0], l = J.segs[J.segs.length - 1];
             body += `<section class="juz-block" id="juz-${J.j}" data-juz="${J.j}">
@@ -7892,6 +7907,7 @@ const MUTASYABIHAT_31 = [
             });
             body += `</div></section>`;
         });
+        body += `<div class="juz-pager bottom" data-pager="bottom"></div>`;
         body += `<div class="note-box"><i class="fas fa-circle-info"></i> ${M.note} ${M.pageNote} ${M.composedNote}</div>`;
         body += `<div class="closing-dua"><span class="closing-icon" aria-hidden="true">🤲</span>${CLOSING[lang].map(p => `<p>${p}</p>`).join('')}</div>`;
 
@@ -8042,16 +8058,42 @@ const MUTASYABIHAT_31 = [
     /* ---------- Juz open/closed + filter (kept in step across both languages) ---------- */
     let openJuz = new Set(); try { (JSON.parse(store.get('quran30OpenJuz') || '[]') || []).forEach(j => openJuz.add(+j)); } catch (e) {}
     let filter = 'all';
+    // Pagination: one juz per page (default), or all juz on one page. Both choices are remembered.
+    let paged = store.get('quran30Paged') !== '0';
+    let curJuz = Math.min(30, Math.max(1, parseInt(store.get('quran30Page'), 10) || 1));
     function syncJuzOpen() {
+        document.body.classList.toggle('juz-paged', paged);
         document.querySelectorAll('.juz-block').forEach(b => {
-            const j = +b.dataset.juz, open = filter === 'talaqi' ? j === 30 : openJuz.has(j);
+            const j = +b.dataset.juz, open = filter === 'talaqi' ? j === 30 : paged ? j === curJuz : openJuz.has(j);
             b.querySelector('.juz-body').hidden = !open; b.classList.toggle('open', open);
             b.querySelector('.juz-head').setAttribute('aria-expanded', open);
-            b.hidden = filter === 'talaqi' && j !== 30;
+            b.hidden = filter === 'talaqi' ? j !== 30 : (paged && j !== curJuz);
             b.querySelectorAll('.seg-card').forEach(c => c.hidden = filter === 'talaqi' && !c.classList.contains('is-talaqi'));
         });
         document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('on', x.dataset.filter === filter));
         store.set('quran30OpenJuz', JSON.stringify([...openJuz]));
+        store.set('quran30Paged', paged ? '1' : '0'); store.set('quran30Page', String(curJuz));
+        renderPagers();
+    }
+    function renderPagers() {
+        document.querySelectorAll('.juz-pager').forEach(box => {
+            const M = box.closest('#english-content') ? PAGE_META.en : PAGE_META.id, en = M === PAGE_META.en;
+            const J = JUZ[curJuz - 1], f = J.segs[0], l = J.segs[J.segs.length - 1], lang = en ? 'en' : 'id';
+            const allBtn = `<button type="button" class="tool-btn pg-all" data-paged="${paged ? 0 : 1}">${paged ? (en ? '☰ Show all juz' : '☰ Tampilkan semua juz') : (en ? '📄 One juz per page' : '📄 Satu juz per halaman')}</button>`;
+            if (!paged || filter === 'talaqi') { box.innerHTML = box.dataset.pager === 'top' ? `<div class="pg-row">${allBtn}</div>` : ''; return; }
+            let nums = ''; for (let j = 1; j <= 30; j++) nums += `<button type="button" class="pg-num${j === curJuz ? ' on' : ''}" data-page="${j}" aria-label="${M.juzWord} ${j}"${j === curJuz ? ' aria-current="page"' : ''}>${j}</button>`;
+            let opts = ''; for (let j = 1; j <= 30; j++) opts += `<option value="${j}"${j === curJuz ? ' selected' : ''}>${M.juzWord} ${j}</option>`;
+            box.innerHTML = `<div class="pg-info">${en ? 'Page' : 'Halaman'} ${curJuz} ${en ? 'of' : 'dari'} 30 · ${esc(sName(f[0], lang))} ${f[1]} – ${esc(sName(l[0], lang))} ${l[2]}</div>
+                <div class="pg-row"><button type="button" class="tool-btn pg-nav" data-page="${curJuz - 1}"${curJuz === 1 ? ' disabled' : ''}>‹ ${en ? 'Previous' : 'Sebelumnya'}</button>
+                <select class="pg-sel" aria-label="${M.juzWord}">${opts}</select>
+                <button type="button" class="tool-btn pg-nav" data-page="${curJuz + 1}"${curJuz === 30 ? ' disabled' : ''}>${en ? 'Next' : 'Berikutnya'} ›</button>${allBtn}</div>
+                <div class="pg-nums">${nums}</div>`;
+        });
+    }
+    function goJuz(j, scroll) {
+        j = Math.min(30, Math.max(1, j)); curJuz = j; if (filter === 'talaqi' && j !== 30) filter = 'all';
+        syncJuzOpen(); try { history.replaceState(null, '', '#juz-' + j); } catch (e) {}
+        if (scroll !== false) { const el = active().querySelector('.juz-pager[data-pager="top"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     const setJuzOpen = (j, open) => { open ? openJuz.add(j) : openJuz.delete(j); syncJuzOpen(); };
 
@@ -8118,20 +8160,27 @@ const MUTASYABIHAT_31 = [
         if ((m = id.match(/^a-(\d+)-(\d+)$/))) { const g = segOf(+m[1], +m[2]); if (g) openSeg(g.key, +m[2]); return; }
         if ((m = id.match(/^s-(\d+)$/))) { const g = partsOf(+m[1])[0]; if (g) openSeg(g.key); return; }
         closeAll();
-        if ((m = id.match(/^juz-(\d+)$/))) { if (filter === 'talaqi' && +m[1] !== 30) filter = 'all'; setJuzOpen(+m[1], true); }
+        if ((m = id.match(/^juz-(\d+)$/))) { if (filter === 'talaqi' && +m[1] !== 30) filter = 'all'; if (paged) { curJuz = +m[1]; syncJuzOpen(); } else setJuzOpen(+m[1], true); }
         const el = active().querySelector('#' + CSS.escape(id)); if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'start' }); flash(el);
     }
     document.addEventListener('click', e => {
         const a = e.target.closest('[data-jump]'); if (a) { e.preventDefault(); jump(a.dataset.jump); return; }
         const t = e.target.closest('.toc-link'); if (t) { document.querySelectorAll('.toc-link').forEach(l => l.classList.toggle('toc-active', l.dataset.target === t.dataset.target)); jump(t.dataset.target); return; }
-        const jh = e.target.closest('[data-toggle-juz]'); if (jh) { const j = +jh.dataset.toggleJuz; setJuzOpen(j, !openJuz.has(j) || filter === 'talaqi'); if (filter === 'talaqi') { filter = 'all'; syncJuzOpen(); } return; }
+        const pg = e.target.closest('.juz-pager [data-page]'); if (pg) { if (!pg.disabled) goJuz(+pg.dataset.page); return; }
+        const pa = e.target.closest('[data-paged]'); if (pa) { paged = pa.dataset.paged === '1'; if (paged && filter === 'talaqi') filter = 'all'; if (!paged) openJuz.add(curJuz); syncJuzOpen(); const el = active().querySelector('#juz-' + curJuz); if (el) el.scrollIntoView({ block: 'start' }); return; }
+        const jh = e.target.closest('[data-toggle-juz]'); if (jh && paged && filter !== 'talaqi') return;
+        if (jh) { const j = +jh.dataset.toggleJuz; setJuzOpen(j, !openJuz.has(j) || filter === 'talaqi'); if (filter === 'talaqi') { filter = 'all'; syncJuzOpen(); } return; }
         const fb = e.target.closest('[data-filter]'); if (fb) { filter = fb.dataset.filter; syncJuzOpen(); return; }
         const ex = e.target.closest('[data-expand]'); if (ex) { filter = 'all'; openJuz = new Set(ex.dataset.expand === '1' ? JUZ.map(J => J.j) : []); syncJuzOpen(); return; }
         const os = e.target.closest('[data-open-seg]'); if (os) { e.preventDefault(); openSeg(os.dataset.openSeg); return; }
         const og = e.target.closest('[data-open-quiz]'); if (og) { openGuide(og.dataset.openQuiz); return; }
         if (e.target.closest('[data-close-quiz]') || e.target.classList.contains('quiz-pop')) { closeAll(); return; }
     });
+    document.addEventListener('change', e => { const sel = e.target.closest && e.target.closest('.pg-sel'); if (sel) goJuz(+sel.value); });
+    function juzFromHash(scroll) { const m = location.hash.match(/^#juz-(\d+)$/); if (m && +m[1] >= 1 && +m[1] <= 30) { if (paged) goJuz(+m[1], scroll); else jump('juz-' + m[1]); } }
+    window.addEventListener('hashchange', () => juzFromHash(true));
+    setTimeout(() => juzFromHash(true), 0);
     ['en','id'].forEach(sfx => {
         const box = document.getElementById('toc-'+sfx), input = document.getElementById('toc-search-'+sfx), none = document.getElementById('toc-no-results-'+sfx);
         document.getElementById('toc-header-'+sfx).onclick = () => box.classList.toggle('toc-open');
