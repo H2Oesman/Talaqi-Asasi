@@ -244,6 +244,19 @@ body.dark .chart-open img{filter:brightness(.92)}
 #lb.zoom img{max-width:none;max-height:none;width:200%;cursor:zoom-out;margin:0}
 @media (min-width:900px){#lb.zoom img{width:160%}}
 @media print{#lb,.see-chart,.zoom-ic{display:none!important}.charts{grid-template-columns:1fr 1fr}}
+
+body.paged main section.card{display:none}
+body.paged main section.card.cur{display:block}
+.pager{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:4px 0 14px}
+.pager.bottom{margin:18px 0 4px;border-top:1px solid var(--line);padding-top:14px}
+.pager button{font:600 14px Inter,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:36px;height:36px;padding:0 10px;cursor:pointer}
+.pager button.num.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pinfo{font-size:13px;color:var(--muted);flex-basis:100%;text-align:center;order:-1}
+.pager .all{font-weight:500;font-size:13px}
+@media (max-width:460px){.pager button.num{display:none}.pager button.num.on{display:inline-block}}
+body:not(.paged) .pager .num, body:not(.paged) .pager .nav{display:none}
+@media print{body.paged main section.card{display:block!important}.pager{display:none!important}}
 @media print{.ti-back,.play{display:none!important}.node,.tree{break-inside:avoid}}
 </style>
 </head>
@@ -563,6 +576,35 @@ document.addEventListener('click',e=>{
   player.play().catch(()=>{});
 });
 $('#stopAll').onclick=stop;
+// ---- pagination: one section per page; #hash selects the page; "show all" remembered
+const SECS=[...document.querySelectorAll('main section.card')];
+const T=(i,e)=>`<span data-l="id">${i}</span><span data-l="en">${e}</span>`;
+const titleOf=s=>s.querySelector('h2 span[data-l]')?s.querySelector('h2').cloneNode(true):null;
+function pagerHtml(k,cls){ const n=SECS.length;
+  let h=`<nav class="pager ${cls}" aria-label="Halaman / Pages"><span class="pinfo">${T('Halaman '+(k+1)+' dari '+n,'Page '+(k+1)+' of '+n)}</span>`;
+  h+=`<button class="nav" data-go="${k-1}" ${k===0?'disabled':''} aria-label="Sebelumnya / Previous">‹ ${T('Sebelumnya','Previous')}</button>`;
+  for(let i=0;i<n;i++) h+=`<button class="num${i===k?' on':''}" data-go="${i}" aria-label="${i+1}">${i+1}</button>`;
+  h+=`<button class="nav" data-go="${k+1}" ${k===n-1?'disabled':''} aria-label="Berikutnya / Next">${T('Berikutnya','Next')} ›</button>`;
+  h+=`<button class="all" data-all>${document.body.classList.contains('paged')?T('Tampilkan semua','Show all'):T('Satu per halaman','One per page')}</button></nav>`;
+  return h; }
+SECS.forEach((sec,k)=>{ const h2=sec.querySelector('h2'); h2.insertAdjacentHTML('beforebegin',pagerHtml(k,'top')); sec.insertAdjacentHTML('beforeend',pagerHtml(k,'bottom')); });
+function refreshAll(){ document.querySelectorAll('.pager [data-all]').forEach(b=>b.innerHTML=document.body.classList.contains('paged')?T('Tampilkan semua','Show all'):T('Satu per halaman','One per page')); }
+let curK=0;
+function showPage(k,scroll){ k=Math.max(0,Math.min(SECS.length-1,k)); curK=k;
+  SECS.forEach((s,i)=>s.classList.toggle('cur',i===k));
+  if(scroll!==false) (document.body.classList.contains('paged')?SECS[k]:SECS[k]).scrollIntoView({behavior:'smooth',block:'start'}); }
+function fromHash(scroll){ const id=decodeURIComponent(location.hash.slice(1)); if(!id) return showPage(curK,false);
+  const el=document.getElementById(id); if(!el) return; const sec=el.closest('main section.card');
+  if(sec){ const k=SECS.indexOf(sec); curK=k; SECS.forEach((s,i)=>s.classList.toggle('cur',i===k)); if(scroll!==false) el.scrollIntoView({behavior:'smooth',block:'start'}); } }
+if(store.get('ti_paged')!=='0') document.body.classList.add('paged');
+refreshAll(); showPage(0,false); fromHash(false);
+if(location.hash && location.hash!=='#urutan'){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView({block:'start'}),50); }
+window.addEventListener('hashchange',()=>fromHash(true));
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.pager [data-go]'); if(g){ if(g.disabled) return; const k=+g.dataset.go; history.replaceState(null,'','#'+SECS[k].id); showPage(k); stop(); return; }
+  const a=e.target.closest('.pager [data-all]'); if(a){ const on=!document.body.classList.contains('paged'); document.body.classList.toggle('paged',on); store.set('ti_paged',on?'1':'0'); refreshAll(); SECS[curK].scrollIntoView({block:'start'}); }
+});
+
 // ---- chart lightbox
 const LB=$('#lb'), LBI=$('#lbImg'); let lbN=1;
 const capOf=n=>{ const f=document.querySelector('.chart-open[data-chart="'+n+'"]').closest('figure').querySelector('figcaption > span[data-l="'+(document.body.classList.contains('en')?'en':'id')+'"]'); return f?f.textContent:''; };
