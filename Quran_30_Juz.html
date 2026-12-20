@@ -857,10 +857,10 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <div id="languageToggle" class="language-toggle"><i class="fas fa-flag"></i> 🇬🇧 English</div>
     <div id="transliterationToggle" class="transliteration-toggle"><i class="fas fa-language"></i> Tampilkan Transliterasi</div>
     <div id="darkModeToggle" class="dark-mode-toggle"><i class="fas fa-moon"></i> Mode Gelap</div>
-    <div id="scrollUp" class="scroll-arrow up" role="button" tabindex="0" aria-label="Scroll up" title="Naik satu layar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="scrollDown" class="scroll-arrow down" role="button" tabindex="0" aria-label="Scroll down" title="Turun satu layar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="doubleUpScroll" class="scroll-arrow-double up-double" role="button" tabindex="0" aria-label="Go to top" title="Ke paling atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Go to bottom" title="Ke paling bawah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="scrollUp" class="scroll-arrow up" role="button" tabindex="0" aria-label="Gulir ke atas" data-aria-id="Gulir ke atas" data-aria-en="Scroll up" title="Naik satu layar" data-title-id="Naik satu layar" data-title-en="Up one screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="scrollDown" class="scroll-arrow down" role="button" tabindex="0" aria-label="Gulir ke bawah" data-aria-id="Gulir ke bawah" data-aria-en="Scroll down" title="Turun satu layar" data-title-id="Turun satu layar" data-title-en="Down one screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="doubleUpScroll" class="scroll-arrow-double up-double" role="button" tabindex="0" aria-label="Ke paling atas" data-aria-id="Ke paling atas" data-aria-en="Go to top" title="Ke paling atas" data-title-id="Ke paling atas" data-title-en="Go to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="doubleDownScroll" class="scroll-arrow-double down-double" role="button" tabindex="0" aria-label="Ke paling bawah" data-aria-id="Ke paling bawah" data-aria-en="Go to bottom" title="Ke paling bawah" data-title-id="Ke paling bawah" data-title-en="Go to bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
     <div class="container">
         <p class="ti-back ti-top"><a href="https://h2oesman.github.io/Taman_Ilmu/" data-no-popup><span class="ti-id">← <span class="ti-x">Kembali ke </span>Taman Ilmu</span><span class="ti-en">← <span class="ti-x">Back to </span>Garden of Knowledge</span></a></p>
@@ -873,7 +873,7 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
 
     <div class="about-overlay" id="aboutOverlay" hidden>
         <div class="about-win" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-            <button type="button" class="about-close" id="aboutClose" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+            <button type="button" class="about-close" id="aboutClose" aria-label="Tutup" data-aria-id="Tutup" data-aria-en="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
             <svg class="about-wave" viewBox="0 0 230 150" aria-hidden="true"><g fill="none" stroke="#3d2412" stroke-width="0.8" opacity="0.85"><path d="M-10 20 C 40 10, 70 40, 100 95 S 170 150, 230 120" /><path d="M-10 24 C 40 14, 70 43, 100 93 S 170 147, 230 122" /><path d="M-10 28 C 40 18, 70 46, 100 91 S 170 144, 230 124" /><path d="M-10 32 C 40 22, 70 49, 100 89 S 170 141, 230 126" /><path d="M-10 36 C 40 26, 70 52, 100 87 S 170 138, 230 128" /></g></svg>
             <div id="aboutBody"></div>
         </div>
@@ -883,11 +883,11 @@ P.setItem=function(k,v){set.call(this,k,v);try{if(this===L&&M.hasOwnProperty(k))
     <div class="quiz-pop" id="segPop" role="dialog" aria-modal="true" aria-label="Surah">
       <div class="quiz-dialog">
         <div class="pdf-bar"><span class="pdf-title"></span>
-            <button type="button" data-close-quiz title="Tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+            <button type="button" data-close-quiz title="Tutup" data-title-id="Tutup" data-title-en="Close" aria-label="Tutup" data-aria-id="Tutup" data-aria-en="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
         <div class="quiz-pop-body"></div>
       </div>
     </div>
-    <div class="pdf-player hidden" id="pdfPlayer" role="dialog" aria-label="Viewer">
+    <div class="pdf-player hidden" id="pdfPlayer" role="dialog" aria-label="Penampil" data-aria-id="Penampil" data-aria-en="Viewer">
         <div class="pdf-bar">
             <span class="pdf-title" id="pdfTitle"></span>
             <a class="pdf-ext" id="pdfExt" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -1068,7 +1068,7 @@ PAGE_META.id.groupSurah = "Talaqi Asasi 2 — 19 surah";
 ABOUT.en.paras = [
     "This page holds the whole Qur'an, <strong>114 surahs grouped into 30 juz</strong> exactly as in the Madinah mushaf. A surah that crosses a juz boundary appears in each juz with its ayah range, e.g. Al-Baqarah 142–252 in Juz 2.",
     "Every part has the Uthmani text, translation, transliteration, mushaf page numbers, audio repetition and a self-test mode — and <strong>study notes for all 30 juz</strong>: theme, ayah-group map, lessons, memorisation tips, similar verses (mutashābihāt) and narrations with their sources.",
-    "The 19 surahs of <strong>Talaqi Asasi 2</strong> (Juz 30, An-Naba' to Al-‘Alaq) also have their talaqqī recordings. Use the “Talaqi Asasi 2 only” filter to see just those. The notes are an aid to study: please check them with your Ustadz, and refer rulings of fiqh to qualified scholars.",
+    "The 19 surahs of <strong>Talaqi Asasi 2</strong> (Juz 30, An-Naba' to Al-‘Alaq) also have their talaqqī recordings. Use the “Talaqi Asasi 2 only” filter to see just those. The notes are an aid to study: please check them with your teacher, and refer rulings of fiqh to qualified scholars.",
     "<em>Talaqqī</em>, receiving the Qur'an from a teacher, remains the foundation: this page supports it and does not replace it. May Allah make the Qur'an the spring of our hearts, and make us among its people."
 ];
 ABOUT.id.paras = [
@@ -2740,7 +2740,7 @@ const JUZ1_NOTES = [
     en: [
       "Almost every Muslim knows al-Fatihah by heart — the review focus here is <b>meaning and tajwīd</b>: the length in <i>mālik</i>, the shaddah in <i>iyyāka</i>, and the <i>ḍ</i> in <i>wa laḍ-ḍāllīn</i>.",
       "Feel the three parts: <b>praise</b> (ayahs 1–4) → <b>pledge</b> (ayah 5) → <b>supplication</b> (ayahs 6–7), as in the division in Muslim no. 395.",
-      "In the Madinah mushaf the basmalah is counted as ayah 1 of al-Fatihah. Scholars differ on this (in another count the basmalah is not numbered and the seventh ayah begins at <i>ghairil-maghḍūbi ‘alaihim</i>); please ask the Ustadz for more."
+      "In the Madinah mushaf the basmalah is counted as ayah 1 of al-Fatihah. Scholars differ on this (in another count the basmalah is not numbered and the seventh ayah begins at <i>ghairil-maghḍūbi ‘alaihim</i>); please ask the teacher for more."
     ]
   },
   riwayat: [
@@ -3870,7 +3870,7 @@ const JUZ10_NOTES = [
       "Ayat 60: delapan golongan dalam empat pasangan — fakir & miskin, amil & mualaf, budak & orang berutang, fi sabilillah & ibnu sabil."
     ],
     en: [
-      "This part is 15 pages (pp. 187–201). At-Tawbah does not open with the basmalah — in revision, begin with the ta‘awwudh only. Scholars give several reasons; ask your Ustadz how to begin reciting at the start of this surah and in its middle.",
+      "This part is 15 pages (pp. 187–201). At-Tawbah does not open with the basmalah — in revision, begin with the ta‘awwudh only. Scholars give several reasons; ask your teacher how to begin reciting at the start of this surah and in its middle.",
       "“yā ayyuhal-ladhīna āmanū” here: ayahs 23, 28, 34 and 38 — four calls: do not take disbelieving kin as allies → the idolaters are impure → many rabbis consume wealth → why so heavy to march out?",
       "Ayah 33 is identical to 61:9 (<b>wa law karihal-mushrikūn</b>); 48:28 ends <b>wa kafā billāhi shahīdā</b>.",
       "Ayah 73 is identical to 66:9: <b>yā ayyuhan-nabiyyu jāhidil-kuffāra wal-munāfiqīna wughluẓ ‘alayhim…</b>",
@@ -4864,7 +4864,7 @@ const JUZ17_NOTES = [
       "Ayat 46 <b>a-fa-lam yasīrū fil-arḍi fa-takūna lahum qulūb</b> vs QS. 12:109 dan 47:10 <b>a-fa-lam yasīrū fil-arḍi fa-yanẓurū</b>."
     ],
     en: [
-      "This surah is 10 pages (pp. 332–341). The muṣḥaf marks two ayahs of prostration: 18 and 77. The schools differ on whether ayah 77 is a prostration of recitation — ask your Ustadz which practice to follow.",
+      "This surah is 10 pages (pp. 332–341). The muṣḥaf marks two ayahs of prostration: 18 and 77. The schools differ on whether ayah 77 is a prostration of recitation — ask your teacher which practice to follow.",
       "Ayahs 1 and 5 open <b>yā ayyuhan-nās</b>; so does ayah 73 — three calls to mankind.",
       "Ayah 62 <b>wa anna mā yad‘ūna min dūnihī <u>huwal</u>-bāṭil</b> vs 31:30 <b>min dūnihil-bāṭil</b> (no <b>huwa</b>).",
       "Ayah 23 <b>yuḥallawna fīhā min asāwira min dhahabin wa lu'lu'an wa libāsuhum fīhā ḥarīr</b> = 35:33; 18:31 <b>… min dhahabin wa yalbasūna thiyāban khuḍrā</b>.",
@@ -4989,7 +4989,7 @@ const JUZ18_NOTES = [
       "Ayat 30 untuk laki-laki <b>yaghuḍḍū min abṣārihim</b>, ayat 31 untuk perempuan <b>yaghḍuḍna min abṣārihinna</b> — hafalkan berpasangan."
     ],
     en: [
-      "This surah is 10 pages (pp. 350–359). It has many rulings (penalties, li‘ān, covering, permission) — for applying them, refer to your Ustadz or scholars; these notes focus on memorisation and general meaning.",
+      "This surah is 10 pages (pp. 350–359). It has many rulings (penalties, li‘ān, covering, permission) — for applying them, refer to your teacher or scholars; these notes focus on memorisation and general meaning.",
       "Endings with <b>kadhālika yubayyinullāhu lakumul-āyāt</b> (ayahs 58, 61; also <b>wa yubayyinullāhu lakumul-āyāt</b> in ayah 18) vs ayah 59 <b>lakum āyātihī</b>.",
       "Ayah 30 for men <b>yaghuḍḍū min abṣārihim</b>, ayah 31 for women <b>yaghḍuḍna min abṣārihinna</b> — learn them as a pair."
     ]
@@ -5591,7 +5591,7 @@ const JUZ21_NOTES = [
       "Ayat 1 <b>yā ayyuhan-nabiyyuttaqillāh</b> dan ayat 28 <b>yā ayyuhan-nabiyyu qul li-azwājik</b> — dua seruan kepada Nabi ﷺ di bagian ini; ayat 9 <b>yā ayyuhal-ladzīna āmanudzkurū ni‘matallāhi ‘alaikum</b> membuka kisah Ahzab."
     ],
     en: [
-      "This part is 4 pages (pp. 418–421); the rest of Al-Ahzab is in Juz 22. The surah has many family rulings — for detailed application, refer to your Ustadz.",
+      "This part is 4 pages (pp. 418–421); the rest of Al-Ahzab is in Juz 22. The surah has many family rulings — for detailed application, refer to your teacher.",
       "Ayah 1 <b>yā ayyuhan-nabiyyuttaqillāh</b> and ayah 28 <b>yā ayyuhan-nabiyyu qul li-azwājik</b> — two addresses to the Prophet ﷺ here; ayah 9 <b>yā ayyuhal-ladhīna āmanudhkurū ni‘matAllāhi ‘alaykum</b> opens the story of the Confederates."
     ]
   },
@@ -5654,7 +5654,7 @@ const JUZ22_NOTES = [
       "Sunnatullah: 33:38 <b>sunnatallāhi fil-ladzīna khalau min qabl, wa kāna amrullāhi qadaran maqdūrā</b> · 33:62 <b>… wa lan tajida li-sunnatillāhi tabdīlā</b> · QS. 48:23 <b>sunnatallāhil-latī qad khalat min qabl…</b> · QS. 35:43 <b>fa-lan tajida … tabdīlā, wa lan tajida … taḥwīlā</b>."
     ],
     en: [
-      "This part is 6 pages (pp. 422–427). It has many family rulings and manners — for detailed application (including the outer garment and the screen), refer to your Ustadz.",
+      "This part is 6 pages (pp. 422–427). It has many family rulings and manners — for detailed application (including the outer garment and the screen), refer to your teacher.",
       "Ayah 35 pairs men and women: muslimīn-muslimāt, mu'minīn-mu'mināt, qānitīn, ṣādiqīn, ṣābirīn, khāshi‘īn, mutaṣaddiqīn, ṣā'imīn, ḥāfiẓīn, dhākirīn — count ten.",
       "Allah's way: 33:38 <b>sunnatAllāhi fil-ladhīna khalaw min qabl, wa kāna amrullāhi qadaran maqdūrā</b> · 33:62 <b>… wa lan tajida li-sunnatillāhi tabdīlā</b> · 48:23 <b>sunnatAllāhil-latī qad khalat min qabl…</b> · 35:43 <b>fa-lan tajida … tabdīlā, wa lan tajida … taḥwīlā</b>."
     ]
@@ -6931,7 +6931,7 @@ const JUZ27_NOTES = [
     en: [
       "This surah is 4 pages (pp. 534–537). Four <b>a-fa-ra'aytum</b>: ayahs 58, 63, 68, 71.",
       "Ayah 65 <b>law nashā'u <u>la</u>-ja‘alnāhu ḥuṭāman</b> (with <b>la</b>, the crops) vs ayah 70 <b>law nashā'u ja‘alnāhu ujājā</b> (without <b>la</b>, the water).",
-      "Ayah 79 “lā yamassuhū illal-muṭahharūn”: scholars differ on whether it is evidence that purification is required to touch the muṣḥaf, or refers to the angels and the Preserved Tablet — ask your Ustadz which practice to follow."
+      "Ayah 79 “lā yamassuhū illal-muṭahharūn”: scholars differ on whether it is evidence that purification is required to touch the muṣḥaf, or refers to the angels and the Preserved Tablet — ask your teacher which practice to follow."
     ]
   },
   riwayat: []
@@ -7028,7 +7028,7 @@ const JUZ28_NOTES = [
   },
   tips: {
     id: ["Surah ini 4 halaman (hal. 542–545). Hukum zihar (ayat 2–4) adalah fiqh keluarga — rujuk kepada Ustadz untuk penerapannya. Setiap ayat surah ini memuat lafaz <b>Allāh</b> — sering disebut sebagai salah satu keistimewaannya."],
-    en: ["This surah is 4 pages (pp. 542–545). The ruling on ẓihār (ayahs 2–4) is family law — refer to your Ustadz for application. Every ayah of this surah contains the word <b>Allāh</b> — often mentioned as one of its features."]
+    en: ["This surah is 4 pages (pp. 542–545). The ruling on ẓihār (ayahs 2–4) is family law — refer to your teacher for application. Every ayah of this surah contains the word <b>Allāh</b> — often mentioned as one of its features."]
   },
   riwayat: []
 },
@@ -7107,7 +7107,7 @@ const JUZ28_NOTES = [
   },
   tips: {
     id: ["Surah ini 3 halaman (hal. 549–551). Ayat 4 dan 6 sama-sama <b>qad kāna lakum … uswatun ḥasanah</b>; bandingkan juga QS. 33:21. Hukum-hukum di ayat 10–12 — rujuk kepada Ustadz."],
-    en: ["This surah is 3 pages (pp. 549–551). Ayahs 4 and 6 both have <b>qad kāna lakum … uswatun ḥasanah</b>; compare also 33:21. For the rulings in ayahs 10–12, refer to your Ustadz."]
+    en: ["This surah is 3 pages (pp. 549–551). Ayahs 4 and 6 both have <b>qad kāna lakum … uswatun ḥasanah</b>; compare also 33:21. For the rulings in ayahs 10–12, refer to your teacher."]
   },
   riwayat: [
     { id: "‘Ali r.a.: Hathib bin Abi Balta‘ah menulis surat kepada Quraisy mengabarkan persiapan Nabi ﷺ; surat itu disusul dan ditemukan. Hathib menjelaskan alasannya, dan Nabi ﷺ menerimanya karena ia ikut Perang Badar. Lalu turun ayat 1 “lā tattakhidzū ‘aduwwī wa ‘aduwwakum auliyā'”.", en: "‘Alī: Ḥāṭib ibn Abī Balta‘ah wrote to Quraysh about the Prophet's ﷺ preparations; the letter was intercepted. Ḥāṭib explained himself, and the Prophet ﷺ accepted it because he had fought at Badr. Then ayah 1 “lā tattakhidhū ‘aduwwī wa ‘aduwwakum awliyā'” was revealed.", ref: "HR. Al-Bukhari no. 4890; Muslim no. 2494" }
@@ -7279,7 +7279,7 @@ const JUZ28_NOTES = [
       "Tiga janji <b>wa man yattaqillāha</b>: ayat 2 <b>yaj‘al lahū makhrajā</b> · ayat 4 <b>yaj‘al lahū min amrihī yusrā</b> · ayat 5 <b>yukaffir ‘anhu sayyi'ātihī wa yu‘ẓim lahū ajrā</b>."
     ],
     en: [
-      "This surah is 2 pages (pp. 558–559). The rulings on divorce and the waiting period need scholarly explanation — refer to your Ustadz for application.",
+      "This surah is 2 pages (pp. 558–559). The rulings on divorce and the waiting period need scholarly explanation — refer to your teacher for application.",
       "Three promises <b>wa man yattaqillāha</b>: ayah 2 <b>yaj‘al lahū makhrajā</b> · ayah 4 <b>yaj‘al lahū min amrihī yusrā</b> · ayah 5 <b>yukaffir ‘anhu sayyi'ātihī wa yu‘ẓim lahū ajrā</b>."
     ]
   },
@@ -7747,7 +7747,7 @@ const MUTASYABIHAT_31 = [
         : `https://quran.kemenag.go.id/quran/per-ayat/surah/${s}?from=${a1 || 1}&to=${a1 ? (a2 || a1) : INFO[s].ayahs}`;
     const qLink = (s, a1, a2, lang, text) => {
         const ref = a1 ? `${s}:${a1}${a2 && a2 !== a1 ? '–' + a2 : ''}` : `${s}`;
-        return `<a class="q-link" href="${quranUrl(s, a1, a2, lang)}" target="_blank" rel="noopener" data-no-popup title="QS. ${esc(sName(s, lang))} ${ref} · ${siteName(lang)}">${text}</a>`;
+        return `<a class="q-link" href="${quranUrl(s, a1, a2, lang)}" target="_blank" rel="noopener" data-no-popup title="${lang==='en'?'':'QS. '}${esc(sName(s, lang))} ${ref} · ${siteName(lang)}">${text}</a>`;
     };
     const pageLink = (p, lang, text) => `<a class="q-link" href="https://quran.com/page/${p}" target="_blank" rel="noopener" data-no-popup title="Mushaf ${p}">${text}</a>`;
     /* Spellings of surah names used in the notes — [Indonesian, English, …] (case-sensitive) */
@@ -7843,7 +7843,7 @@ const MUTASYABIHAT_31 = [
         return `<div class="dhikr-card muta-card"><div class="muta-note">${linkify(m[lang], lang)}</div>` + m.refs.map(r => {
             const v = MUTA_VERSES[r]; if (!v) return '';
             const [s, a] = r.split(':').map(Number);
-            const label = `QS. ${esc(sName(s, lang))} ${r}`;
+            const label = `${lang==='en'?'':'QS. '}${esc(sName(s, lang))} ${r}`;
             return `<div class="muta-row"><div class="muta-ref"><a class="used-in-link" data-jump="a-${s}-${a}" title="${lang==='en'?'Open on this page':'Buka di halaman ini'}">${label}</a> ${qLink(s, a, a, lang, `<span class="ext-chip">↗ ${siteName(lang)}</span>`)}</div>
                 <div class="arabic-quran muta-ar">${v[2]}</div><div class="muta-tr">${esc(lang === 'en' ? v[5] : v[4])}</div></div>`;
         }).join('') + `</div>`;
@@ -8209,7 +8209,7 @@ const MUTASYABIHAT_31 = [
         const lbl = { top:['Ke paling atas','Go to top'], up:['Naik satu layar','Scroll up'], down:['Turun satu layar','Scroll down'], bottom:['Ke paling bawah','Go to bottom'], prev:['Sebelumnya','Previous'], next:['Berikutnya','Next'] };
         document.querySelectorAll('.quiz-dialog').forEach(d => {
             const en = !!d.closest('#english-content');
-            const btn = k => `<button type="button" data-pa="${k}" title="${lbl[k][en?1:0]}" aria-label="${lbl[k][en?1:0]}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></button>`;
+            const btn = k => `<button type="button" data-pa="${k}" title="${lbl[k][en?1:0]}" aria-label="${lbl[k][en?1:0]}" data-title-id="${lbl[k][0]}" data-title-en="${lbl[k][1]}" data-aria-id="${lbl[k][0]}" data-aria-en="${lbl[k][1]}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></button>`;
             [['left', ['up','prev','down']], ['right', ['top','next','bottom']]].forEach(([side, keys]) => { const box = document.createElement('div'); box.className = 'pop-arrows ' + side; box.innerHTML = keys.map(btn).join(''); d.appendChild(box); });
         });
         document.addEventListener('click', e => {
@@ -8352,5 +8352,18 @@ const MUTASYABIHAT_31 = [
 })();
 
     </script>
+<script id="ti-langattrs">/* Taman Ilmu: tooltips, screen-reader labels and placeholders follow the page language */
+(function(){
+  const isEn=()=>document.body.classList.contains('en')||(!!document.getElementById('english-content')&&!document.getElementById('english-content').classList.contains('hidden'));
+  function apply(){ const L=isEn()?'en':'id';
+    document.querySelectorAll('[data-aria-'+L+']').forEach(e=>{const v=e.getAttribute('data-aria-'+L); if(e.getAttribute('aria-label')!==v) e.setAttribute('aria-label',v)});
+    document.querySelectorAll('[data-title-'+L+']').forEach(e=>{const v=e.getAttribute('data-title-'+L); if(e.title!==v) e.title=v});
+    document.querySelectorAll('[data-ph-'+L+']').forEach(e=>{const v=e.getAttribute('data-ph-'+L); if(e.placeholder!==v) e.placeholder=v});
+    document.querySelectorAll('option[data-t-'+L+']').forEach(o=>{const v=o.getAttribute('data-t-'+L); if(o.textContent!==v) o.textContent=v}); }
+  let q=0; const later=()=>{ if(!q){ q=1; requestAnimationFrame(()=>{ q=0; apply(); }); } };
+  new MutationObserver(later).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  document.addEventListener('click',later,true); apply();
+})();
+</script>
 </body>
 </html>
